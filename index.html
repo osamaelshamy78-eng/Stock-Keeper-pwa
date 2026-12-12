@@ -1,0 +1,1846 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stock Keeper</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f7fb;color:#172033}header{background:linear-gradient(135deg,#10233d,#163b68);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:14px}.brandLogo{width:58px;height:58px;border-radius:14px;display:block;box-shadow:0 6px 18px #0004}header h1{margin:0;font-size:26px}header p{margin:5px 0 0;opacity:.75}button{border:0;border-radius:9px;padding:10px 15px;background:#2563eb;color:white;cursor:pointer;font-weight:600}button:hover{opacity:.9}#langBtn{background:white;color:#132238}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px 5%}.stats div,.panel,.reportGrid>div{background:white;border-radius:14px;padding:18px;box-shadow:0 3px 15px #0000000b}.stats span,.stats small{display:block}.stats span{font-size:24px;font-weight:800}.stats small{margin-top:5px;color:#68758a}.panel{margin:0 5% 30px;padding:0;overflow:hidden}.tabs{display:flex;border-bottom:1px solid #e6ebf2}.tab{border-radius:0;background:white;color:#657287}.tab.active{color:#2563eb;border-bottom:3px solid #2563eb}.toolbar{display:flex;gap:10px;padding:18px;flex-wrap:wrap}.toolbar input{flex:1;min-width:220px}.toolbar select{min-width:160px;width:auto}.entitySelectWrap{display:flex;gap:8px;align-items:stretch;min-width:220px}.entitySelectWrap select{flex:1;min-width:0}.addEntityBtn{width:52px;min-width:52px;border:0;border-radius:12px;font-size:30px;line-height:1;font-weight:700;cursor:pointer;background:#2563eb;color:#fff}.addEntityBtn:active{transform:scale(.98)}.entitySelectWrap + input{flex:1}input,select{border:1px solid #d5dce7;border-radius:9px;padding:10px;background:white;font:inherit;width:100%}.tableWrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1250px}th,td{padding:11px 12px;border-top:1px solid #edf0f5;text-align:left;white-space:nowrap}th{background:#f8fafc;font-size:12px;text-transform:uppercase;color:#667085}td{font-size:13px}.edit{background:#475569;padding:7px 10px;margin-right:6px}.del{background:#dc2626;padding:7px 10px}.hidden{display:none}.reportGrid{padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.reportGrid h3{margin-top:0}.reportGrid input,.reportGrid select{margin-bottom:10px}.reportBtns{display:flex;gap:8px}.reportBtns button{flex:1}.reportFilter{padding:0 18px 18px;max-width:360px}.reportFilter label{display:block;margin-bottom:7px;font-weight:600}.calc{display:grid;gap:7px;background:#f5f8fc;border-radius:10px;padding:12px}.calc i{font-style:normal}.actions{display:flex;justify-content:flex-end;margin-top:12px;gap:10px}dialog{border:0;border-radius:15px;width:min(520px,92vw);padding:0;box-shadow:0 20px 60px #0004}dialog::backdrop{background:#0008}form{padding:22px;display:grid;gap:12px}form h2{margin:0 0 5px}form label{font-weight:600;font-size:14px}form input,form select{margin-top:6px}.actions button:first-child{background:#64748b}.entityList{margin:14px 0 4px;max-height:280px;overflow:auto;border:1px solid #e2e8f0;border-radius:12px}.entityRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-bottom:1px solid #e2e8f0}.entityRow:last-child{border-bottom:0}.entityRow>span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.entityRow button{border:0;border-radius:8px;padding:7px 10px;cursor:pointer;margin-left:5px}.entityEdit{background:#e8eefc;color:#2459b8}.entityDel{background:#fee2e2;color:#b91c1c}.entityDel:disabled{opacity:.45;cursor:not-allowed}.entityEmpty{padding:16px;text-align:center;color:#6b7280}
+.btnExcel{background:#16a34a}.btnPdf{background:#10233d}.note{margin:0;padding:14px 18px 6px;color:#64748b;font-size:13px}#requiredView .note{padding-top:0}.reqCell{color:#2563eb;font-weight:700}.emptyRow{text-align:center!important;padding:35px!important;color:#6b7280}#reqTable{min-width:1100px}#reqTable tfoot td{font-weight:800;background:#eef2ff;border-top:2px solid #2563eb;font-size:14px}
+.itemFields{display:grid;gap:12px}.selectedCompany{margin:0;font-weight:700;color:#2563eb}.autoHint{margin:0;padding:8px 10px;border-radius:8px;background:#ecfdf5;color:#047857;font-size:12.5px;font-weight:600}.fieldHint{display:block;font-weight:400;font-size:11.5px;color:#64748b;margin-top:4px}.twoCol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.autoBox{padding:12px 18px 22px;display:grid;gap:16px}.autoBox>*,.fileSel>*,.fileCard>*{min-width:0}.filePick{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed #b9c6da;border-radius:12px;padding:22px 14px;background:#f8fafc;color:#2563eb;font-weight:700;cursor:pointer;text-align:center}.filePick:hover{background:#eef4ff}.filePick input{display:none}
+.fileCard{border:1px solid #e2e8f0;border-radius:12px;padding:12px;display:grid;gap:10px}.fileCard+.fileCard{margin-top:10px}.fileHead{display:flex;justify-content:space-between;align-items:center;gap:10px}.fileHead b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.fileHead button{background:#fee2e2;color:#b91c1c;padding:6px 10px;flex:none}.fileSel{display:grid;grid-template-columns:140px 1fr 1fr;gap:10px}.fileSel label,.autoDates label{font-size:12.5px;font-weight:600;color:#475569}.fileSel select,.autoDates input,.autoDates select{margin-top:5px}.autoDates{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:760px}.autoBtns{display:flex;gap:10px;flex-wrap:wrap}.autoBtns button{min-width:160px}
+.autoMsg{padding:10px 12px;border-radius:9px;font-size:13px;font-weight:600;background:#fef2f2;color:#b91c1c}.autoMsg.ok{background:#ecfdf5;color:#047857}.autoMeta{font-size:13px;color:#475569;margin:0 0 10px;line-height:1.7}.autoMeta b{color:#172033}#autoTable{min-width:0;max-width:720px;border:1px solid #e2e8f0}#autoTable th,#autoTable td{text-align:center}#autoTable th:first-child,#autoTable td:first-child{text-align:start;font-weight:700}#autoTable td{font-size:15px}#autoTable tfoot td,#autoTable .tot{font-weight:800;background:#eef2ff}#autoTable tfoot td{border-top:2px solid #2563eb}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:5px}
+.btnPick{background:#e8eefc;color:#1e40af}.filesInfo{padding:0 18px 10px;font-size:12.5px}#updateBtn:disabled+.btnPick{opacity:.6}
+dialog{max-height:92vh;overflow:auto}.cardsLeft{font-weight:500;color:#64748b}.useBox{display:grid;gap:10px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;background:#f8fafc}.chk{display:flex;align-items:center;gap:8px;cursor:pointer}.chk input{width:18px;height:18px;margin:0;flex:none}.availCell{color:#047857;font-weight:700}.neg{color:#dc2626;font-weight:700}dialog.wideDlg{width:min(860px,94vw)}.updBox{padding:22px;display:grid;gap:12px}.updBox h2{margin:0}#updTable{min-width:560px}.updNotes{margin:0;padding-inline-start:20px;color:#475569;font-size:13px;line-height:1.7}#updateBtn:disabled{opacity:.6;cursor:wait}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.reportGrid{grid-template-columns:1fr}.panel{margin:0 3% 20px}header{padding:14px 3%}.brandLogo{width:50px;height:50px}.brand{gap:10px}header h1{font-size:22px}.toolbar{flex-direction:column}.toolbar input,.toolbar select,.toolbar button{width:100%}.entitySelectWrap{width:100%;min-width:0}.entitySelectWrap select{width:auto;flex:1}.entitySelectWrap .addEntityBtn{width:46px;flex:0 0 46px}.tabs{overflow-x:auto}.tab{white-space:nowrap}.twoCol{grid-template-columns:1fr}.fileSel{grid-template-columns:1fr}.autoDates{grid-template-columns:1fr 1fr}.autoDates label:first-child{grid-column:1/-1}.autoBtns button{flex:1}}
+#tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 5%;background:white;border-bottom:1px solid #dae2ee}
+#tools button{padding:7px 12px;background:#e9f1fc;color:#164372;font-size:13px}
+#storageState{margin-inline-end:auto;color:#476080;font-size:13px}
+body.night{filter:invert(.9) hue-rotate(180deg);background:#f4f7fb;min-height:100vh}html:has(body.night){background:#181d26}
+body.night img,body.night dialog{filter:invert(.9) hue-rotate(180deg)}
+#activation input{width:100%;margin:12px 0}
+</style>
+<meta name="theme-color" content="#10233d">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="stylesheet" href="./mobile.css">
+<script src="./scanner.js"></script>
+<script src="./mobile.js"></script></head><body inert>
+<dialog id="activation"><form method="dialog"><h2>Stock Keeper · تفعيل البرنامج</h2>
+<label>Installation ID · رمز التثبيت<input readonly id="installId"></label>
+<label>License · مفتاح التفعيل<input required id="licenseKey"></label>
+<button>Activate · تفعيل</button></form></dialog>
+<header><div class="brand"><img id="brandLogo" alt="Stock Keeper logo" class="brandLogo"><div><h1>Stock Keeper</h1><p id="subtitle">Inventory management</p></div></div><button id="langBtn" type="button">العربية</button></header>
+<div id="tools">
+<span id="storageState"></span>
+<button id="theme" title="Theme · المظهر">◐</button>
+<button id="exportData">Backup · نسخة احتياطية</button>
+<span id="desktopActions" hidden>
+<button id="chooseBackup">Restore · استعادة</button>
+<input type="file" hidden id="importData" accept=".json">
+<button id="previous">Undo restore · استرجاع النسخة السابقة</button>
+<button id="checkRelease">Check for updates · تحديث البرنامج</button>
+</span></div>
+<main>
+<section class="stats">
+<div><span id="sItems">0</span><small id="lItems">Items</small></div>
+<div><span id="sQty">0</span><small id="lQty">Current Stock</small></div>
+<div><span id="sReq">0</span><small id="lReq">Required Qty</small></div>
+<div><span id="sCost">AED 0.00</span><small id="lCost">Required Cost (incl. VAT)</small></div>
+</section>
+<section class="panel">
+<div class="tabs">
+<button class="tab active" data-view="inventory" id="tabInventory" type="button">Inventory</button>
+<button class="tab" data-view="required" id="tabRequired" type="button">Required Items</button>
+<button class="tab" data-view="reports" id="tabReports" type="button">Reports</button>
+<button class="tab" data-view="auto" id="tabAuto" type="button">Auto Count</button>
+</div>
+
+<div id="inventoryView">
+<div class="toolbar"><div class="entitySelectWrap"><select id="companyFilter"><option value="">Select Entity</option></select><button id="addEntityBtn" class="addEntityBtn" type="button" title="Add Entity" aria-label="Add Entity">+</button></div><input id="search" placeholder="Search item code, name or vendor"><button id="addBtn" type="button">+ Add Item</button><button id="updateBtn" type="button" class="btnExcel">⟳ Update</button><button id="updPickBtn" type="button" class="btnPick hidden">📁 Change files</button><input type="file" id="updFiles" multiple accept=".xlsx,.xlsm" hidden></div>
+<p id="updFilesInfo" class="note filesInfo hidden"></p>
+<div class="tableWrap"><table id="invTable"><thead><tr><th>Entity</th><th>Item Code</th><th>Item Name</th><th>Stock</th><th>Available</th><th>Required</th><th>Unit Price</th><th>Vendor</th><th>Total Cost</th><th>VAT 5%</th><th>Grand Total</th><th>Date</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+</div>
+
+<div id="requiredView" class="hidden">
+<div class="toolbar"><select id="reqCompany"><option value="">All Entities</option></select><input id="reqSearch" placeholder="Search item code, name or vendor"><button id="reqExcelBtn" type="button" class="btnExcel">Export Excel</button><button id="reqPdfBtn" type="button" class="btnPdf">Print / PDF</button></div>
+<p id="reqNote" class="note">Cost = Required Quantity × Unit Price + 5% VAT</p>
+<div class="tableWrap"><table id="reqTable"><thead><tr><th>#</th><th>Entity</th><th>Item Code</th><th>Item Name</th><th>Vendor</th><th>Stock</th><th>Required</th><th>Unit Price</th><th>Total Cost</th><th>VAT 5%</th><th>Grand Total</th></tr></thead><tbody id="reqBody"></tbody><tfoot id="reqFoot"></tfoot></table></div>
+</div>
+
+<div id="reportsView" class="hidden">
+<p id="reportNote" class="note">Reports include items with a Required Quantity, costed on Required Qty × Unit Price + 5% VAT.</p>
+<div class="reportFilter"><label id="reportCompanyLabel">Entity</label><select id="reportCompany"><option value="">All Entities</option></select></div>
+<div class="reportGrid">
+<div><h3 id="monthlyTitle">Monthly Report</h3><input type="month" id="month"><div class="reportBtns"><button type="button" id="monthlyBtn" class="btnExcel">Excel</button><button type="button" id="monthlyPdfBtn" class="btnPdf">PDF</button></div></div>
+<div><h3 id="quarterlyTitle">Quarterly Report</h3><select id="quarter"><option value="1">Q1</option><option value="2">Q2</option><option value="3">Q3</option><option value="4">Q4</option></select><input type="number" id="year" min="2020" max="2100"><div class="reportBtns"><button type="button" id="quarterlyBtn" class="btnExcel">Excel</button><button type="button" id="quarterlyPdfBtn" class="btnPdf">PDF</button></div></div>
+<div><h3 id="rangeTitle">From Date to Date</h3><input type="date" id="from"><input type="date" id="to"><div class="reportBtns"><button type="button" id="rangeBtn" class="btnExcel">Excel</button><button type="button" id="rangePdfBtn" class="btnPdf">PDF</button></div></div>
+</div>
+</div>
+
+<div id="autoView" class="hidden">
+<p id="autoNote" class="note"></p>
+<div class="autoBox">
+<label class="filePick"><input type="file" id="autoFiles" multiple accept=".xlsx,.xlsm"><span id="autoPickText"></span></label>
+<div id="autoFileList"></div>
+<div class="autoDates"><label><span id="autoEntityLabel"></span><select id="autoEntity"><option value=""></option></select></label><label><span id="autoFromLabel"></span><input type="date" id="autoFrom"></label><label><span id="autoToLabel"></span><input type="date" id="autoTo"></label></div>
+<div class="autoBtns"><button type="button" id="autoShowBtn"></button><button type="button" id="autoExcelBtn" class="btnExcel"></button></div>
+<div id="autoMsg" class="autoMsg hidden"></div>
+<div id="autoResult"></div>
+</div>
+</div>
+</section>
+</main>
+
+<dialog id="dlg"><form id="form" novalidate autocomplete="off"><h2 id="formTitle">Add Item</h2><input type="hidden" id="editId"><input type="hidden" id="editCompany"><p id="selectedCompany" class="selectedCompany"></p>
+<div id="itemFields" class="itemFields">
+<label id="nameLabel">Item Name *<input id="name" list="nameList" required autocomplete="off"><small id="nameHint" class="fieldHint">Pick an existing item to auto-fill the rest, or type a new name.</small></label>
+<p id="autoHint" class="autoHint hidden"></p>
+<label id="codeLabel">Item Code<input id="code" list="codeList" autocomplete="off"></label>
+<label id="vendorLabel">Vendor Name<input id="vendor" list="vendorList" autocomplete="off"></label>
+<label id="priceLabel">Unit Price (AED)<input id="price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<div class="twoCol"><label id="qtyLabel">Current Stock<input id="qty" type="number" min="0" step="1" inputmode="numeric"></label><label id="requiredQtyLabel">Required Quantity<input id="requiredQty" type="number" min="0" step="1" inputmode="numeric"></label></div>
+<label id="dateLabel">Last Receipt Date<input id="date" type="date"></label>
+<div class="useBox"><label class="chk"><input type="checkbox" id="perCard"><span id="perCardText">Deduct with every printed card</span></label>
+<label id="cpuLabel">Cards per unit<input id="cardsPerUnit" type="number" min="1" step="1" inputmode="numeric"><small id="cpuHint" class="fieldHint">1 for cards and holders; 500 for a film roll.</small></label>
+<label id="reqTypeLabel">Requirements item type<input id="reqType" list="reqTypeList" autocomplete="off"><small id="reqTypeHint" class="fieldHint">As written in the Requirements sheet, e.g. Lanyards or Clips. Leave empty to match by item name.</small></label></div>
+<div class="calc"><span><i id="pTotalL">Total Cost (Required × Price)</i>: <b id="previewTotal">AED 0.00</b></span><span><i id="pVatL">VAT 5%</i>: <b id="previewVat">AED 0.00</b></span><span><i id="pGrandL">Grand Total</i>: <b id="previewGrand">AED 0.00</b></span></div>
+</div>
+<datalist id="reqTypeList"></datalist><datalist id="nameList"></datalist><datalist id="codeList"></datalist><datalist id="vendorList"></datalist>
+<div class="actions"><button type="button" id="cancelBtn">Cancel</button><button type="submit" id="saveBtn">Save</button></div></form></dialog>
+
+<dialog id="updDlg" class="wideDlg"><div class="updBox"><h2 id="updTitle">Stock update</h2><div id="updBody"></div><div class="actions"><button type="button" id="updClose">Close</button></div></div></dialog>
+
+<dialog id="entityDlg"><form id="entityForm" novalidate><h2 id="entityFormTitle">Add Entity</h2><input type="hidden" id="editEntityName"><label id="entityNameLabel">Entity Name *<input id="entityName" type="text" maxlength="100" required autocomplete="off"></label><div id="entityList" class="entityList"></div><div class="actions"><button type="button" id="entityCancelBtn">Close</button><button type="submit" id="entitySaveBtn">Add</button></div></form></dialog>
+
+<script>
+(async function boot(){
+const desktop = document.documentElement.dataset.desktop === 'true';
+const mobile = !desktop && window.jardMobile;
+const managed = desktop || mobile;
+const invoke = desktop ? window.__TAURI__.core.invoke : mobile?.invoke;
+let session = {};
+if (managed) {
+  session = await invoke('start');
+  while (session.activate) {
+    const panel = document.getElementById('activation');
+    document.getElementById('installId').value = session.activate;
+    panel.showModal();
+    await new Promise(resolve => panel.addEventListener('close',resolve,{once:true}));
+    session = await invoke('start',{token:document.getElementById('licenseKey').value.trim()});
+    if(session.activate) alert('Invalid license / مفتاح غير صالح');
+  }
+}
+const fields = ['jardInventoryV2','jardEntitiesV1','jardReqTypesV1'];
+function decode(raw){
+  const d = JSON.parse(raw);
+  const strings = a => Array.isArray(a) && a.every(v=>typeof v==='string');
+  if (d?.format !== 'Jard/1' || !strings(d.entities) || !strings(d.types) ||
+      !Array.isArray(d.items) || !d.items.every(i => i && typeof i.name==='string' &&
+      typeof i.company==='string' && d.entities.includes(i.company) &&
+      ['vendor','code','date','reqType'].every(k=>i[k]===undefined || typeof i[k]==='string') &&
+      typeof i.id==='string' && i.id && Number.isFinite(i.qty) && Number.isFinite(i.price)) ||
+      new Set(d.items.map(i=>i.id)).size !== d.items.length) throw Error('Invalid backup / نسخة غير صالحة');
+  return d;
+}
+const initial = session.data ? decode(session.data) : {items:[],entities:['Main'],types:[]};
+const cache = new Map(fields.map((k,i)=>[k,JSON.stringify([initial.items,initial.entities,initial.types][i])]));
+const storage = managed ? {
+  getItem:k=>cache.get(k),
+  setItem(k,v){cache.set(k,v);scheduleSave()},
+  length:0
+} : window.localStorage;
+let ready=false, queued=false, pending=Promise.resolve(), failed=false;
+function snapshot(){
+  return JSON.stringify({format:'Jard/1',items,entities,types:STOCK.reqTypes()});
+}
+function scheduleSave(){
+  if (!ready || queued || failed) return;
+  queued=true;
+  queueMicrotask(()=>{
+    queued=false;
+    const data=snapshot();
+    document.body.inert=true;
+    pending=pending.then(()=>invoke('persist',{data,restore:false})).catch(e=>{
+      failed=true;
+      document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+      document.querySelectorAll('button,input,select').forEach(el=>{if(el.id!=='exportData')el.disabled=true});
+      document.addEventListener('click',event=>{
+        if(event.target.id!=='exportData'){
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      },true);
+      $('storageState').textContent='Save failed / فشل الحفظ';
+      alert(String(e));
+    }).finally(()=>{document.body.inert=false});
+  });
+}
+const LOGO_URI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMGVhNWU5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjU2M2ViIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNjAiIHJ4PSIzNCIgZmlsbD0iIzEwMjMzZCIvPjxwYXRoIGQ9Ik0zNSA1OCA4MCAzNWw0NSAyMy00NSAyNFoiIGZpbGw9IiMzOGJkZjgiLz48cGF0aCBkPSJNMzUgNTh2NDhsNDUgMjVWODJaIiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTEyNSA1OHY0OGwtNDUgMjVWODJaIiBmaWxsPSIjMWQ0ZWQ4Ii8+PHBhdGggZD0iTTgwIDgydjQ5IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIgb3BhY2l0eT0iLjgiLz48cGF0aCBkPSJNNTMgNThsMjcgMTQgMjctMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBvcGFjaXR5PSIuOSIvPjx0ZXh0IHg9IjgwIiB5PSIxMDciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSJ3aGl0ZSI+U0s8L3RleHQ+PHBhdGggZD0iTTExMiAzMWMxNyA4IDI3IDIxIDMwIDM5IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMmM1NWUiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0ibTEzOCA2MiA1IDEwIDktNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjJjNTVlIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==";
+document.getElementById('brandLogo').src = LOGO_URI;
+(() => { const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/svg+xml'; l.href = LOGO_URI; document.head.appendChild(l); })();
+
+/* ---- Minimal offline .xlsx writer (no external libraries) ---- */
+const XLSX_LITE = (() => {
+  const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zip(files) {
+    const enc = new TextEncoder();
+    const parts = [], central = [];
+    let offset = 0;
+    files.forEach(f => {
+      const name = enc.encode(f.name);
+      const data = typeof f.data === 'string' ? enc.encode(f.data) : f.data;
+      const crc = crc32(data);
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0, true);
+      lh.setUint16(8, 0, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true);
+      lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+      lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), name, data);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+      ch.setUint16(8, 0, true); ch.setUint16(10, 0, true); ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true);
+      ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+      ch.setUint16(28, name.length, true); ch.setUint16(30, 0, true); ch.setUint16(32, 0, true);
+      ch.setUint16(34, 0, true); ch.setUint16(36, 0, true); ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), name);
+      offset += 30 + name.length + data.length;
+    });
+    const cdSize = central.reduce((s, p) => s + p.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+    end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+    const all = [...parts, ...central, new Uint8Array(end.buffer)];
+    const out = new Uint8Array(all.reduce((s, p) => s + p.length, 0));
+    let pos = 0;
+    all.forEach(p => { out.set(p, pos); pos += p.length; });
+    return out;
+  }
+
+  const x = s => String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]))
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const colL = n => { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+
+  /* Style indexes (see styles.xml below) */
+  const S = { title: 1, meta: 2, head: 3, txt: 4, ctr: 5, int: 6, money: 7, txtZ: 8, ctrZ: 9, intZ: 10, moneyZ: 11,
+    totTxt: 12, totInt: 13, totMoney: 14, totBlank: 15, sigLabel: 16, sigLine: 17 };
+
+  const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="6">
+<font><sz val="11"/><color rgb="FF172033"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="16"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="11"/><color rgb="FF475569"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="12"/><color rgb="FF10233D"/><name val="Calibri"/><family val="2"/></font>
+<font><sz val="11"/><color rgb="FF475569"/><name val="Calibri"/><family val="2"/></font>
+</fonts>
+<fills count="6">
+<fill><patternFill patternType="none"/></fill>
+<fill><patternFill patternType="gray125"/></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FF10233D"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FF2563EB"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFF1F5FB"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFE0E7FF"/><bgColor indexed="64"/></patternFill></fill>
+</fills>
+<borders count="3">
+<border><left/><right/><top/><bottom/><diagonal/></border>
+<border><left style="thin"><color rgb="FFD5DCE7"/></left><right style="thin"><color rgb="FFD5DCE7"/></right><top style="thin"><color rgb="FFD5DCE7"/></top><bottom style="thin"><color rgb="FFD5DCE7"/></bottom><diagonal/></border>
+<border><left style="thin"><color rgb="FFD5DCE7"/></left><right style="thin"><color rgb="FFD5DCE7"/></right><top style="medium"><color rgb="FF2563EB"/></top><bottom style="medium"><color rgb="FF2563EB"/></bottom><diagonal/></border>
+</borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="18">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="4" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="3" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="4" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="0" fontId="4" fillId="5" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="3" fontId="4" fillId="5" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="4" fontId="4" fillId="5" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+<xf numFmtId="0" fontId="4" fillId="5" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+
+  /* cols: [{h, w, kind:'txt'|'ctr'|'int'|'money', get(i,n)}]; sums: column numbers (1-based) to total */
+  function build({ sheetName, title, metaLines, cols, rows, sums, totalLabel, signatures, footer }) {
+    const last = cols.length, lastL = colL(last);
+    const HEAD = metaLines.length + 3; // title + meta lines + blank row, then header
+    const rowsXml = [], merges = [];
+    const str = (ref, v, s) => `<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+    const numC = (ref, v, s) => `<c r="${ref}" s="${s}"><v>${Number(v) || 0}</v></c>`;
+    const blank = (ref, s) => `<c r="${ref}" s="${s}"/>`;
+    const row = (r, cells, ht) => rowsXml.push(`<row r="${r}"${ht ? ` ht="${ht}" customHeight="1"` : ''}>${cells.join('')}</row>`);
+
+    // Title (fill every merged cell so the band is solid)
+    row(1, cols.map((c, ci) => ci === 0 ? str('A1', title, S.title) : blank(colL(ci + 1) + '1', S.title)), 32);
+    merges.push(`A1:${lastL}1`);
+    metaLines.forEach((m, k) => { const r = 2 + k; row(r, [str('A' + r, m, S.meta)]); merges.push(`A${r}:${lastL}${r}`); });
+
+    row(HEAD, cols.map((c, ci) => str(colL(ci + 1) + HEAD, c.h, S.head)), 30);
+
+    rows.forEach((it, n) => {
+      const r = HEAD + 1 + n, z = n % 2 === 1;
+      const lines = Math.max(1, ...cols.map(c => (c.kind === 'txt' || c.kind === 'ctr') ? Math.ceil(String(c.get(it, n) ?? '').length / Math.max(1, c.w - 2)) : 1));
+      row(r, cols.map((c, ci) => {
+        const ref = colL(ci + 1) + r, v = c.get(it, n);
+        if (c.kind === 'int') return numC(ref, v, z ? S.intZ : S.int);
+        if (c.kind === 'money') return numC(ref, v, z ? S.moneyZ : S.money);
+        return str(ref, v, c.kind === 'ctr' ? (z ? S.ctrZ : S.ctr) : (z ? S.txtZ : S.txt));
+      }), Math.max(20, lines * 15 + 4));
+    });
+
+    const first = HEAD + 1, lastData = HEAD + rows.length, tot = lastData + 1;
+    row(tot, cols.map((c, ci) => {
+      const cn = ci + 1, L = colL(cn), ref = L + tot;
+      if (cn === 1) return str(ref, totalLabel, S.totTxt);
+      if (sums[cn] !== undefined) {
+        const s = c.kind === 'int' ? S.totInt : S.totMoney;
+        return `<c r="${ref}" s="${s}"><f>SUM(${L}${first}:${L}${lastData})</f><v>${sums[cn]}</v></c>`;
+      }
+      return blank(ref, S.totBlank);
+    }), 24);
+    merges.push(`A${tot}:E${tot}`);
+
+    const sig = tot + 3;
+    row(sig, signatures.map(([a, , label]) => str(colL(a) + sig, label + ':', S.sigLabel)));
+    row(sig + 1, signatures.map(([a]) => str(colL(a) + (sig + 1), 'Name / Signature / Date: ____________________', S.sigLine)));
+    signatures.forEach(([a, b]) => { merges.push(`${colL(a)}${sig}:${colL(b)}${sig}`, `${colL(a)}${sig + 1}:${colL(b)}${sig + 1}`); });
+
+    const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+<dimension ref="A1:${lastL}${sig + 1}"/>
+<sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="${HEAD}" topLeftCell="A${HEAD + 1}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${HEAD + 1}" sqref="A${HEAD + 1}"/></sheetView></sheetViews>
+<sheetFormatPr defaultRowHeight="15"/>
+<cols>${cols.map((c, ci) => `<col min="${ci + 1}" max="${ci + 1}" width="${c.w}" customWidth="1"/>`).join('')}</cols>
+<sheetData>${rowsXml.join('')}</sheetData>
+<mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>
+<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.6" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+<headerFooter><oddFooter>${x(footer)}</oddFooter></headerFooter>
+</worksheet>`;
+
+    const sn = x(sheetName);
+    const files = [
+      { name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>` },
+      { name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>` },
+      { name: 'docProps/core.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${x(title)}</dc:title><dc:creator>Stock Keeper</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0, 19)}Z</dcterms:created></cp:coreProperties>` },
+      { name: 'docProps/app.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Stock Keeper</Application></Properties>` },
+      { name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="${sn}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'${sn}'!$${HEAD}:$${HEAD}</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+      { name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+      { name: 'xl/styles.xml', data: STYLES },
+      { name: 'xl/worksheets/sheet1.xml', data: sheet }
+    ];
+    return zip(files);
+  }
+  return { build, zip };
+})();
+
+
+const KEY = 'jardInventoryV2';
+const ENTITY_KEY = 'jardEntitiesV1';
+const DEFAULT_ENTITIES = ['ENBD', 'EIB', 'IT', 'GS'];
+const VAT_RATE = 0.05;
+
+function safeParse(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+function lsKeys() { const k = []; try { for (let n = 0; n < storage.length; n++) k.push(storage.key(n)); } catch (e) {} return k; }
+function normItem(o) {
+  return {
+    id: o.id ? String(o.id) : (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random())),
+    company: o.company ?? o.entity ?? '', code: String(o.code ?? o.itemCode ?? ''), name: o.name ?? o.itemName ?? '',
+    qty: Number(o.qty ?? o.quantity ?? 0) || 0, requiredQty: Number(o.requiredQty ?? o.required ?? 0) || 0,
+    price: Number(o.price ?? o.unitPrice ?? 0) || 0, vendor: o.vendor ?? '', date: o.date ?? '',
+    perCard: !!o.perCard, cardsPerUnit: Number(o.cardsPerUnit) || 1, reqType: o.reqType ?? '',
+    ...(o.avail !== undefined ? { avail: Number(o.avail), used: Number(o.used) || 0, updatedAt: o.updatedAt || '' } : {}),
+    ...(o.availCards !== undefined ? { availCards: Number(o.availCards) } : {})
+  };
+}
+function loadItems() {
+  let arr = safeParse(storage.getItem(KEY));
+  if (!Array.isArray(arr)) {
+    // Look for inventory saved by an older version under a different key
+    for (const k of lsKeys()) {
+      const v = safeParse(storage.getItem(k));
+      if (Array.isArray(v) && v.length && v.every(o => o && typeof o === 'object' && ('name' in o || 'itemName' in o) && ('price' in o || 'qty' in o || 'unitPrice' in o))) { arr = v; break; }
+    }
+  }
+  return Array.isArray(arr) ? arr.map(normItem) : [];
+}
+let items = loadItems();
+let entities = safeParse(storage.getItem(ENTITY_KEY));
+if (!Array.isArray(entities) || !entities.length) {
+  entities = null;
+  for (const k of lsKeys()) {
+    if (k === ENTITY_KEY) continue;
+    const v = safeParse(storage.getItem(k));
+    if (Array.isArray(v) && v.length && v.every(e => typeof e === 'string') && /entit|compan/i.test(k)) { entities = v; break; }
+  }
+  if (!entities) entities = DEFAULT_ENTITIES.slice();
+}
+items.forEach(i => { if (i.company && !entities.includes(i.company)) entities.push(i.company); });
+entities.sort((a, b) => a.localeCompare(b));
+storage.setItem(ENTITY_KEY, JSON.stringify(entities));
+storage.setItem(KEY, JSON.stringify(items));
+let lang = 'en';
+
+const $ = id => document.getElementById(id);
+const T = (en, ar) => (lang === 'en' ? en : ar);
+const num = n => Number(n || 0);
+const fmt = n => num(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtInt = n => num(n).toLocaleString('en-US');
+const money = n => 'AED ' + fmt(n);
+
+/* Cost is always based on REQUIRED quantity, not current stock */
+function calc(i) {
+  i.total = num(i.requiredQty) * num(i.price);
+  i.vat = i.total * VAT_RATE;
+  i.grand = i.total + i.vat;
+  return i;
+}
+function save() { storage.setItem(KEY, JSON.stringify(items)); }
+function saveEntities() { storage.setItem(ENTITY_KEY, JSON.stringify(entities)); }
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+function matches(i, q) {
+  return !q || [i.code, i.name, i.vendor, i.company].join(' ').toLowerCase().includes(q);
+}
+
+/* ---------------- Entities ---------------- */
+function populateEntitySelects(selected) {
+  [
+    ['companyFilter', T('Select Entity', 'اختر الكيان')],
+    ['reportCompany', T('All Entities', 'كل الكيانات')],
+    ['reqCompany', T('All Entities', 'كل الكيانات')]
+  ].forEach(([id, first], idx) => {
+    const s = $(id);
+    if (!s) return;
+    const cur = idx === 0 && selected !== undefined ? selected : s.value;
+    s.innerHTML = `<option value="">${first}</option>` + entities.map(e => `<option value="${esc(e)}">${esc(e)}</option>`).join('');
+    if (cur && entities.includes(cur)) s.value = cur;
+  });
+}
+
+function openEntityForm(editName = '') {
+  if (typeof editName !== 'string') editName = '';
+  const editing = editName !== '';
+  $('entityForm').reset();
+  $('editEntityName').value = editName;
+  $('entityName').value = editName;
+  $('entityFormTitle').textContent = editing ? T('Edit Entity', 'تعديل الكيان') : T('Add Entity', 'إضافة كيان');
+  $('entitySaveBtn').textContent = editing ? T('Update', 'تحديث') : T('Add', 'إضافة');
+  renderEntityList();
+  if (!$('entityDlg').open) $('entityDlg').showModal();
+  setTimeout(() => $('entityName').focus(), 50);
+}
+
+function renderEntityList() {
+  const box = $('entityList');
+  if (!box) return;
+  box.innerHTML = entities.map(name => {
+    const linked = items.some(i => i.company === name);
+    return `<div class="entityRow"><span>${esc(name)}</span><div><button type="button" class="entityEdit" data-action="editEntity" data-value="${esc(name)}">${T('Edit', 'تعديل')}</button><button type="button" class="entityDel" data-action="deleteEntity" data-value="${esc(name)}" ${linked ? 'disabled' : ''}>${T('Delete', 'حذف')}</button></div></div>`;
+  }).join('') || `<div class="entityEmpty">${T('No entities yet.', 'لا توجد كيانات حتى الآن.')}</div>`;
+}
+
+function editEntity(name) { openEntityForm(name); }
+
+function deleteEntity(name) {
+  if (items.some(i => i.company === name)) {
+    alert(T('This entity cannot be deleted because it is linked to one or more inventory items.', 'لا يمكن حذف هذا الكيان لأنه مرتبط بصنف أو أكثر في المخزون.'));
+    return;
+  }
+  if (!confirm(T(`Delete entity "${name}"?`, `حذف الكيان «${name}»؟`))) return;
+  entities = entities.filter(x => x !== name);
+  saveEntities();
+  populateEntitySelects('');
+  if ($('editEntityName').value === name) openEntityForm(); else renderEntityList();
+  render();
+}
+
+function addEntity(e) {
+  e.preventDefault();
+  const name = $('entityName').value.trim();
+  const oldName = $('editEntityName').value;
+  if (!name) { alert(T('Please enter the entity name.', 'يرجى إدخال اسم الكيان.')); return; }
+  if (entities.some(x => x.toLowerCase() === name.toLowerCase() && x !== oldName)) {
+    alert(T('This entity already exists.', 'هذا الكيان موجود بالفعل.'));
+    return;
+  }
+  if (oldName) {
+    const idx = entities.indexOf(oldName);
+    if (idx < 0) { alert(T('Original entity not found.', 'الكيان الأصلي غير موجود.')); openEntityForm(); return; }
+    entities[idx] = name;
+    items.forEach(i => { if (i.company === oldName) i.company = name; });
+    save();
+  } else {
+    entities.push(name);
+  }
+  entities.sort((a, b) => a.localeCompare(b));
+  saveEntities();
+  populateEntitySelects(name);
+  render();
+  openEntityForm();
+}
+
+/* ---------------- Inventory view ---------------- */
+function render() {
+  const q = ($('search').value || '').toLowerCase();
+  const c = $('companyFilter').value;
+  const rows = items.filter(i => (!c || i.company === c) && matches(i, q)).map(calc);
+  $('tbody').innerHTML = rows.map(i => `<tr>
+    <td>${esc(i.company)}</td><td>${esc(i.code)}</td><td>${esc(i.name)}</td>
+    <td>${fmtInt(i.qty)}</td><td class="${i.avail === undefined ? '' : (i.avail < 0 ? 'neg' : 'availCell')}">${i.avail === undefined ? '-' : STOCK.availText(i)}</td><td class="reqCell">${fmtInt(i.requiredQty)}</td>
+    <td>${money(i.price)}</td><td>${esc(i.vendor)}</td>
+    <td>${money(i.total)}</td><td>${money(i.vat)}</td><td><b>${money(i.grand)}</b></td><td>${esc(i.date)}</td>
+    <td><button class="edit" data-action="editItem" data-value="${esc(i.id)}">${T('Edit', 'تعديل')}</button><button class="del" data-action="deleteItem" data-value="${esc(i.id)}">${T('Delete', 'حذف')}</button></td>
+  </tr>`).join('') || `<tr><td colspan="13" class="emptyRow">${T('No inventory items yet.', 'لا توجد أصناف حتى الآن.')}</td></tr>`;
+  updateStats();
+  renderRequired();
+}
+
+/* Top cards follow the entity selected in the Inventory tab (all entities when none is selected) */
+function updateStats() {
+  const c = $('companyFilter').value;
+  const all = items.filter(i => !c || i.company === c).map(calc);
+  const scope = ' · ' + (c || T('All Entities', 'كل الكيانات'));
+  $('sItems').textContent = all.length;
+  $('sQty').textContent = fmtInt(all.reduce((s, i) => s + num(i.qty), 0));
+  $('sReq').textContent = fmtInt(all.reduce((s, i) => s + num(i.requiredQty), 0));
+  $('sCost').textContent = money(all.reduce((s, i) => s + i.grand, 0));
+  $('lItems').textContent = T('Items', 'الأصناف') + scope;
+  $('lQty').textContent = T('Current Stock', 'المخزون الحالي') + scope;
+  $('lReq').textContent = T('Required Qty', 'الكمية المطلوبة') + scope;
+  $('lCost').textContent = T('Required Cost (incl. VAT)', 'تكلفة المطلوب (شامل الضريبة)') + scope;
+}
+
+/* ---------------- Required items ---------------- */
+function requiredRows(company, q = '') {
+  q = (q || '').toLowerCase();
+  return items.map(calc)
+    .filter(i => num(i.requiredQty) > 0 && (!company || i.company === company) && matches(i, q))
+    .sort((a, b) => (a.company || '').localeCompare(b.company || '') || (a.name || '').localeCompare(b.name || ''));
+}
+
+function totalsOf(rows) {
+  return rows.reduce((a, i) => ({
+    stock: a.stock + num(i.qty), qty: a.qty + num(i.requiredQty),
+    cost: a.cost + i.total, vat: a.vat + i.vat, grand: a.grand + i.grand
+  }), { stock: 0, qty: 0, cost: 0, vat: 0, grand: 0 });
+}
+
+function renderRequired() {
+  const rows = requiredRows($('reqCompany').value, $('reqSearch').value);
+  const t = totalsOf(rows);
+  $('reqBody').innerHTML = rows.map((i, n) => `<tr>
+    <td>${n + 1}</td><td>${esc(i.company)}</td><td>${esc(i.code)}</td><td>${esc(i.name)}</td><td>${esc(i.vendor)}</td>
+    <td>${fmtInt(i.qty)}</td><td class="reqCell">${fmtInt(i.requiredQty)}</td><td>${money(i.price)}</td>
+    <td>${money(i.total)}</td><td>${money(i.vat)}</td><td><b>${money(i.grand)}</b></td>
+  </tr>`).join('') || `<tr><td colspan="11" class="emptyRow">${T('No required items. Edit an item and fill "Required Quantity" to add it here.', 'لا توجد أصناف مطلوبة. عدّل الصنف وأدخل "الكمية المطلوبة" ليظهر هنا.')}</td></tr>`;
+  $('reqFoot').innerHTML = rows.length ? `<tr>
+    <td colspan="5">${T('Total', 'الإجمالي')} (${rows.length} ${T('items', 'صنف')})</td>
+    <td>${fmtInt(t.stock)}</td><td>${fmtInt(t.qty)}</td><td></td>
+    <td>${money(t.cost)}</td><td>${money(t.vat)}</td><td>${money(t.grand)}</td>
+  </tr>` : '';
+}
+
+/* ---------------- Item form ---------------- */
+function updatePreview() {
+  const t = num($('requiredQty').value) * num($('price').value);
+  $('previewTotal').textContent = money(t);
+  $('previewVat').textContent = money(t * VAT_RATE);
+  $('previewGrand').textContent = money(t * (1 + VAT_RATE));
+}
+
+/* Drop-down suggestions built from what is already recorded */
+const norm = s => String(s ?? '').trim().toLowerCase();
+function uniqSorted(arr) {
+  const seen = new Map();
+  arr.forEach(v => { const t = String(v ?? '').trim(); if (t && !seen.has(t.toLowerCase())) seen.set(t.toLowerCase(), t); });
+  return [...seen.values()].sort((a, b) => a.localeCompare(b));
+}
+function fillList(id, values) { $(id).innerHTML = values.map(v => `<option value="${esc(v)}"></option>`).join(''); }
+function refreshSuggestions() {
+  fillList('nameList', uniqSorted(items.map(i => i.name)));
+  fillList('codeList', uniqSorted(items.map(i => i.code)));
+  fillList('vendorList', uniqSorted(items.map(i => i.vendor)));
+}
+
+/* Best existing record for a value: same entity first, then most recent date */
+function findTemplate(field, value) {
+  const v = norm(value);
+  if (!v) return null;
+  const editId = $('editId').value, company = $('editCompany').value;
+  const hits = items.filter(i => i.id !== editId && norm(i[field]) === v);
+  if (!hits.length) return null;
+  // A shared code like "Non Catalogue" points to many different items, so it can't identify one
+  if (field === 'code' && new Set(hits.map(i => norm(i.name))).size > 1) return null;
+  const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''));
+  return hits.filter(i => i.company === company).sort(byDate)[0] || hits.sort(byDate)[0];
+}
+
+let lastAuto = '';
+function applyTemplate(src, from) {
+  if (from !== 'name') $('name').value = src.name || '';
+  if (from !== 'code') $('code').value = src.code || '';
+  $('vendor').value = src.vendor || '';
+  $('price').value = src.price ?? '';
+  $('qty').value = src.qty ?? '';
+  $('requiredQty').value = src.requiredQty ?? '';
+  $('perCard').checked = !!src.perCard;
+  $('cardsPerUnit').value = src.cardsPerUnit || 1;
+  $('reqType').value = src.reqType || '';
+  updatePreview();
+  const hint = $('autoHint');
+  hint.textContent = T(`✓ Filled from the existing record (${src.company || '-'}). You can change any field before saving.`,
+    `✓ تم ملء البيانات من الصنف المسجل (${src.company || '-'}). تقدر تعدّل أي خانة قبل الحفظ.`);
+  hint.classList.remove('hidden');
+}
+function tryAutofill(field) {
+  if ($('editId').value) return; // only when adding a new item
+  const val = $(field).value;
+  if (!val || norm(val) === lastAuto) return;
+  const src = findTemplate(field, val);
+  if (!src) return;
+  lastAuto = norm(val);
+  applyTemplate(src, field);
+}
+
+function openForm(i) {
+  const company = i?.company || $('companyFilter').value;
+  if (!company) { alert(T('Please select an entity from the Entity list first.', 'يرجى اختيار الكيان من قائمة الكيان أولاً.')); return; }
+  $('form').reset();
+  lastAuto = '';
+  $('autoHint').classList.add('hidden');
+  $('editId').value = i?.id || '';
+  $('formTitle').textContent = i ? T('Edit Item', 'تعديل الصنف') : T('Add Item', 'إضافة صنف');
+  $('editCompany').value = company;
+  $('selectedCompany').textContent = T('Entity: ', 'الكيان: ') + company;
+  $('nameHint').textContent = i ? '' : T('Pick an existing item to auto-fill the rest, or type a new name.', 'اختار صنف مسجل عشان باقي الخانات تتملي لوحدها، أو اكتب اسم جديد.');
+  refreshSuggestions();
+  $('code').value = i?.code || '';
+  $('name').value = i?.name || '';
+  $('qty').value = i?.qty ?? '';
+  $('requiredQty').value = i?.requiredQty ?? '';
+  $('price').value = i?.price ?? '';
+  $('vendor').value = i?.vendor || '';
+  $('date').value = i ? (i.date || '') : new Date().toISOString().slice(0, 10);
+  $('perCard').checked = !!i?.perCard;
+  $('cardsPerUnit').value = i?.cardsPerUnit || 1;
+  $('reqType').value = i?.reqType || '';
+  fillList('reqTypeList', uniqSorted([...STOCK.reqTypes(), ...items.map(x => x.reqType)]));
+  $('dlg').showModal();
+  updatePreview();
+  setTimeout(() => $('name').focus(), 50);
+}
+
+function editItem(id) { const i = items.find(x => x.id === id); if (i) openForm(i); }
+
+function deleteItem(id) {
+  if (confirm(T('Delete this item?', 'حذف هذا الصنف؟'))) {
+    items = items.filter(i => i.id !== id);
+    save();
+    render();
+  }
+}
+
+/* ---------------- Reports ---------------- */
+const REPORT_COLS = [
+  { h: '#', w: 5, kind: 'int', get: (i, n) => n + 1, align: 'center' },
+  { h: 'Entity', w: 22, kind: 'ctr', get: i => i.company || '', align: 'center' },
+  { h: 'Item Code', w: 16, kind: 'txt', get: i => i.code || '' },
+  { h: 'Item Name', w: 24, kind: 'txt', get: i => i.name || '' },
+  { h: 'Vendor', w: 44, kind: 'txt', get: i => i.vendor || '' },
+  { h: 'Current Stock', w: 11, kind: 'int', get: i => num(i.qty), fmt: '#,##0', align: 'center' },
+  { h: 'Required Qty', w: 11, kind: 'int', get: i => num(i.requiredQty), fmt: '#,##0', align: 'center' },
+  { h: 'Unit Price (AED)', w: 14, kind: 'money', get: i => num(i.price), fmt: '#,##0.00' },
+  { h: 'Total Cost (AED)', w: 15, kind: 'money', get: i => i.total, fmt: '#,##0.00' },
+  { h: 'VAT 5% (AED)', w: 13, kind: 'money', get: i => i.vat, fmt: '#,##0.00' },
+  { h: 'Grand Total (AED)', w: 16, kind: 'money', get: i => i.grand, fmt: '#,##0.00' },
+  { h: 'Last Receipt', w: 13, kind: 'ctr', get: i => i.date || '', align: 'center' }
+];
+
+function makeReport(rows, title, period, fileName, entityValue) {
+  const entity = entityValue || 'All Entities';
+  return { rows, meta: { title, period, entity, fileName: fileName + (entityValue ? '-' + entityValue : '') } };
+}
+
+function noRows() {
+  alert(T('No required items in this report. Make sure items have a Required Quantity.', 'لا توجد أصناف مطلوبة في هذا التقرير. تأكد من إدخال الكمية المطلوبة للأصناف.'));
+}
+
+function exportExcel(rows, meta) {
+  if (!rows.length) return noRows();
+  const t = totalsOf(rows);
+  const r2 = n => Math.round(n * 100) / 100;
+  const bytes = XLSX_LITE.build({
+    sheetName: 'Required Items',
+    title: meta.title,
+    metaLines: ['Entity: ' + meta.entity, 'Period: ' + meta.period, 'Generated: ' + new Date().toLocaleString('en-GB')],
+    cols: REPORT_COLS,
+    rows,
+    sums: { 6: t.stock, 7: t.qty, 9: r2(t.cost), 10: r2(t.vat), 11: r2(t.grand) },
+    totalLabel: `TOTAL (${rows.length} items)`,
+    signatures: [[1, 4, 'Prepared by'], [5, 7, 'Reviewed by'], [8, 12, 'Approved by']],
+    footer: '&L&8Stock Keeper&C&8' + meta.title + '&R&8Page &P of &N'
+  });
+  const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = meta.fileName.replace(/[\\/:*?"<>|]/g, '-') + '.xlsx';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+function printReport(rows, meta) {
+  if (!rows.length) return noRows();
+  const w = window.open('', '_blank');
+  if (!w) return alert(T('Please allow pop-ups for this site to print the report.', 'يرجى السماح بالنوافذ المنبثقة لطباعة التقرير.'));
+  const t = totalsOf(rows);
+  const logo = LOGO_URI;
+  const cell = (col, v) => {
+    const cls = col.fmt ? 'n' : (col.align === 'center' ? 'c' : '');
+    const val = col.fmt ? (col.fmt === '#,##0' ? fmtInt(v) : fmt(v)) : esc(v);
+    return `<td class="${cls}">${val}</td>`;
+  };
+  const head = REPORT_COLS.map(c => `<th>${c.h}</th>`).join('');
+  const body = rows.map((i, n) => '<tr>' + REPORT_COLS.map(c => cell(c, c.get(i, n))).join('') + '</tr>').join('');
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(meta.fileName)}</title><style>
+    @page{size:A4 landscape;margin:12mm}
+    *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-family:Arial,sans-serif;color:#172033;margin:0;font-size:10.5px}
+    .top{display:flex;align-items:center;gap:14px;background:#10233d;color:#fff;padding:12px 16px;border-radius:8px}
+    .top img{width:44px;height:44px;border-radius:10px}
+    .top h1{margin:0;font-size:19px}.top p{margin:3px 0 0;opacity:.8;font-size:11px}
+    .meta{display:flex;gap:28px;margin:12px 2px;font-size:11.5px}.meta b{color:#475569}
+    .cards{display:flex;gap:10px;margin-bottom:12px}
+    .cards div{flex:1;border:1px solid #d5dce7;border-radius:8px;padding:8px 12px}
+    .cards span{display:block;font-size:15px;font-weight:800}.cards small{color:#64748b}
+    table{width:100%;border-collapse:collapse}
+    th{background:#2563eb;color:#fff;padding:7px 6px;font-size:10px;border:1px solid #2563eb}
+    td{padding:6px;border:1px solid #d5dce7;vertical-align:middle}
+    tbody tr:nth-child(even) td{background:#f1f5fb}
+    td.n{text-align:right;white-space:nowrap}td.c{text-align:center}
+    tfoot td{background:#e0e7ff;font-weight:800;font-size:11.5px;border-top:2px solid #2563eb;border-bottom:2px solid #2563eb}
+    thead{display:table-header-group}tr{page-break-inside:avoid}
+    .sig{display:flex;gap:30px;margin-top:40px;page-break-inside:avoid}
+    .sig div{flex:1}.sig b{color:#475569}.sig p{border-bottom:1px solid #94a3b8;height:34px;margin:6px 0 4px}.sig small{color:#64748b}
+  </style></head><body>
+    <div class="top"><img src="${logo}" alt=""><div><h1>${esc(meta.title)}</h1><p>Stock Keeper</p></div></div>
+    <div class="meta"><span><b>Entity:</b> ${esc(meta.entity)}</span><span><b>Period:</b> ${esc(meta.period)}</span><span><b>Generated:</b> ${esc(new Date().toLocaleString('en-GB'))}</span></div>
+    <div class="cards">
+      <div><span>${rows.length}</span><small>Items</small></div>
+      <div><span>${fmtInt(t.qty)}</span><small>Required Qty</small></div>
+      <div><span>AED ${fmt(t.cost)}</span><small>Total Cost</small></div>
+      <div><span>AED ${fmt(t.vat)}</span><small>VAT 5%</small></div>
+      <div><span>AED ${fmt(t.grand)}</span><small>Grand Total</small></div>
+    </div>
+    <table><thead><tr>${head}</tr></thead><tbody>${body}</tbody>
+    <tfoot><tr><td colspan="5">TOTAL (${rows.length} items)</td><td class="c">${fmtInt(t.stock)}</td><td class="c">${fmtInt(t.qty)}</td><td></td><td class="n">${fmt(t.cost)}</td><td class="n">${fmt(t.vat)}</td><td class="n">${fmt(t.grand)}</td><td></td></tr></tfoot></table>
+    <div class="sig">
+      <div><b>Prepared by</b><p></p><small>Name / Signature / Date</small></div>
+      <div><b>Reviewed by</b><p></p><small>Name / Signature / Date</small></div>
+      <div><b>Approved by</b><p></p><small>Name / Signature / Date</small></div>
+    </div>
+    <script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+function reportRows(from, to) {
+  return requiredRows($('reportCompany').value).filter(i => (!from || i.date >= from) && (!to || i.date <= to));
+}
+const pad = n => String(n).padStart(2, '0');
+
+function monthlyReport() {
+  const v = $('month').value;
+  if (!v) { alert(T('Select a month.', 'اختر الشهر.')); return null; }
+  const y = +v.slice(0, 4), m = +v.slice(5, 7);
+  const f = `${v}-01`, t = `${v}-${pad(new Date(y, m, 0).getDate())}`;
+  const label = new Date(y, m - 1, 1).toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+  return makeReport(reportRows(f, t), 'Monthly Required Items Report', `${label} (${f} to ${t})`, 'Monthly-Report-' + v, $('reportCompany').value);
+}
+function quarterlyReport() {
+  const y = Number($('year').value) || new Date().getFullYear(), q = Number($('quarter').value);
+  const sm = (q - 1) * 3 + 1, em = sm + 2;
+  const f = `${y}-${pad(sm)}-01`, t = `${y}-${pad(em)}-${pad(new Date(y, em, 0).getDate())}`;
+  return makeReport(reportRows(f, t), 'Quarterly Required Items Report', `Q${q} ${y} (${f} to ${t})`, `Quarterly-Report-${y}-Q${q}`, $('reportCompany').value);
+}
+function rangeReport() {
+  const f = $('from').value, t = $('to').value;
+  if (!f || !t) { alert(T('Select both dates.', 'اختر تاريخ البداية والنهاية.')); return null; }
+  if (f > t) { alert(T('From date must be before To date.', 'تاريخ البداية يجب أن يسبق تاريخ النهاية.')); return null; }
+  return makeReport(reportRows(f, t), 'Required Items Report', `${f} to ${t}`, `Required-Report-${f}-to-${t}`, $('reportCompany').value);
+}
+function requiredListReport() {
+  const today = new Date().toISOString().slice(0, 10);
+  return makeReport(requiredRows($('reqCompany').value, $('reqSearch').value), 'Required Items List', 'As of ' + today, 'Required-Items-' + today, $('reqCompany').value);
+}
+function run(kind, builder) {
+  const r = builder();
+  if (!r) return;
+  if (kind === 'xlsx') exportExcel(r.rows, r.meta); else printReport(r.rows, r.meta);
+}
+
+/* ---------------- Language ---------------- */
+function setLang() {
+  lang = lang === 'en' ? 'ar' : 'en';
+  document.documentElement.lang = lang;
+  document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('langBtn').textContent = T('العربية', 'English');
+
+  const text = {
+    subtitle: ['Inventory management', 'إدارة المخزون'],
+    tabInventory: ['Inventory', 'الجرد'], tabRequired: ['Required Items', 'الأصناف المطلوبة'], tabReports: ['Reports', 'التقارير'],
+    addBtn: ['+ Add Item', '+ إضافة صنف'], updateBtn: ['⟳ Update', '⟳ تحديث'], updPickBtn: ['📁 Change files', '📁 تغيير الملفات'], updClose: ['Close', 'إغلاق'],
+    perCardText: ['Deduct with every printed card', 'يتخصم مع كل بطاقة مطبوعة'],
+    cpuHint: ['1 for cards and holders; 500 for a film roll.', '1 للكارت والهولدر؛ 500 لرول الفيلم.'],
+    reqTypeHint: ['As written in the Requirements sheet, e.g. Lanyards or Clips. Leave empty to match by item name.', 'زي ما هو مكتوب في شيت Requirements، مثلاً Lanyards أو Clips. سيبه فاضي عشان يتطابق باسم الصنف.'],
+    reqExcelBtn: ['Export Excel', 'تصدير Excel'], reqPdfBtn: ['Print / PDF', 'طباعة / PDF'],
+    reqNote: ['Cost = Required Quantity × Unit Price + 5% VAT', 'التكلفة = الكمية المطلوبة × سعر الوحدة + 5% ضريبة'],
+    reportNote: ['Reports include items with a Required Quantity, costed on Required Qty × Unit Price + 5% VAT.', 'التقارير تشمل الأصناف اللي ليها كمية مطلوبة، والتكلفة محسوبة على الكمية المطلوبة × سعر الوحدة + 5% ضريبة.'],
+    reportCompanyLabel: ['Entity', 'الكيان'],
+    monthlyTitle: ['Monthly Report', 'تقرير شهري'], quarterlyTitle: ['Quarterly Report', 'تقرير ربع سنوي'], rangeTitle: ['From Date to Date', 'من تاريخ إلى تاريخ'],
+    monthlyBtn: ['Excel', 'Excel'], quarterlyBtn: ['Excel', 'Excel'], rangeBtn: ['Excel', 'Excel'],
+    monthlyPdfBtn: ['PDF', 'PDF'], quarterlyPdfBtn: ['PDF', 'PDF'], rangePdfBtn: ['PDF', 'PDF'],
+    pTotalL: ['Total Cost (Required × Price)', 'التكلفة (المطلوب × السعر)'], pVatL: ['VAT 5%', 'ضريبة 5%'], pGrandL: ['Grand Total', 'الإجمالي النهائي'],
+    entityCancelBtn: ['Close', 'إغلاق'], cancelBtn: ['Cancel', 'إلغاء'], saveBtn: ['Save', 'حفظ']
+  };
+  Object.entries(text).forEach(([id, [en, ar]]) => { const el = $(id); if (el) el.textContent = T(en, ar); });
+
+  const labels = {
+    entityNameLabel: ['Entity Name *', 'اسم الكيان *'], codeLabel: ['Item Code', 'كود الصنف'], nameLabel: ['Item Name *', 'اسم الصنف *'],
+    qtyLabel: ['Current Stock', 'المخزون الحالي'], requiredQtyLabel: ['Required Quantity', 'الكمية المطلوبة'],
+    priceLabel: ['Unit Price (AED)', 'سعر الوحدة (درهم)'], vendorLabel: ['Vendor Name', 'اسم المورد'], dateLabel: ['Last Receipt Date', 'آخر تاريخ استلام'],
+    cpuLabel: ['Cards per unit', 'عدد البطاقات لكل وحدة'], reqTypeLabel: ['Requirements item type', 'نوع الصنف في Requirements']
+  };
+  Object.entries(labels).forEach(([id, [en, ar]]) => { $(id).firstChild.textContent = T(en, ar); });
+
+  $('search').placeholder = T('Search item code, name or vendor', 'ابحث بكود الصنف أو الاسم أو المورد');
+  $('reqSearch').placeholder = $('search').placeholder;
+
+  const invTh = [['Entity', 'الكيان'], ['Item Code', 'كود الصنف'], ['Item Name', 'اسم الصنف'], ['Stock', 'المخزون'], ['Available', 'المتاح'], ['Required', 'المطلوب'], ['Unit Price', 'سعر الوحدة'], ['Vendor', 'المورد'], ['Total Cost', 'التكلفة'], ['VAT 5%', 'الضريبة 5%'], ['Grand Total', 'الإجمالي النهائي'], ['Date', 'التاريخ'], ['', '']];
+  document.querySelectorAll('#invTable thead th').forEach((x, i) => { x.textContent = T(...invTh[i]); });
+  const reqTh = [['#', '#'], ['Entity', 'الكيان'], ['Item Code', 'كود الصنف'], ['Item Name', 'اسم الصنف'], ['Vendor', 'المورد'], ['Stock', 'المخزون'], ['Required', 'المطلوب'], ['Unit Price', 'سعر الوحدة'], ['Total Cost', 'التكلفة'], ['VAT 5%', 'الضريبة 5%'], ['Grand Total', 'الإجمالي النهائي']];
+  document.querySelectorAll('#reqTable thead th').forEach((x, i) => { x.textContent = T(...reqTh[i]); });
+
+  const entEditing = $('editEntityName').value !== '';
+  $('entityFormTitle').textContent = entEditing ? T('Edit Entity', 'تعديل الكيان') : T('Add Entity', 'إضافة كيان');
+  $('entitySaveBtn').textContent = entEditing ? T('Update', 'تحديث') : T('Add', 'إضافة');
+  renderEntityList();
+  if ($('dlg').open) {
+    $('formTitle').textContent = $('editId').value ? T('Edit Item', 'تعديل الصنف') : T('Add Item', 'إضافة صنف');
+    $('selectedCompany').textContent = T('Entity: ', 'الكيان: ') + $('editCompany').value;
+  }
+  populateEntitySelects($('companyFilter').value);
+  render();
+  AUTO_UI.applyLang();
+  STOCK.applyLang();
+}
+
+/* ---------------- Init ---------------- */
+function initPage(){
+  populateEntitySelects();
+  $('addEntityBtn').addEventListener('click', () => openEntityForm());
+  $('entityCancelBtn').addEventListener('click', () => { $('editEntityName').value = ''; $('entityDlg').close(); });
+  $('entityForm').addEventListener('submit', addEntity);
+  $('addBtn').addEventListener('click', () => openForm());
+  $('langBtn').addEventListener('click', setLang);
+  $('cancelBtn').addEventListener('click', () => $('dlg').close());
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const company = $('editCompany').value || $('companyFilter').value;
+    if (!company) { alert(T('Please select an entity first.', 'يرجى اختيار الكيان أولاً.')); return; }
+    const name = $('name').value.trim();
+    if (!name) { alert(T('Please enter the item name.', 'يرجى إدخال اسم الصنف.')); $('name').focus(); return; }
+    const id = $('editId').value || crypto.randomUUID();
+    const i = calc({
+      id, company, name,
+      code: $('code').value.trim(),
+      qty: num($('qty').value),
+      requiredQty: num($('requiredQty').value),
+      price: num($('price').value),
+      vendor: $('vendor').value.trim(),
+      date: $('date').value || '',
+      perCard: $('perCard').checked,
+      cardsPerUnit: Math.max(1, num($('cardsPerUnit').value) || 1),
+      reqType: $('reqType').value.trim()
+    });
+    const idx = items.findIndex(x => x.id === id);
+    /* A new stock figure, date or deduction rule makes the last Update result stale */
+    const old = items[idx];
+    if (old && old.avail !== undefined && old.qty === i.qty && old.date === i.date && old.perCard === i.perCard && old.cardsPerUnit === i.cardsPerUnit && old.reqType === i.reqType) {
+      i.avail = old.avail; i.used = old.used; i.updatedAt = old.updatedAt;
+      if (old.availCards !== undefined) i.availCards = old.availCards;
+    }
+    if (idx >= 0) items[idx] = i; else items.push(i);
+    save();
+    $('dlg').close();
+    render();
+  });
+
+  // Auto-fill when an existing Item Name (or a unique Item Code) is picked from the drop-down
+  ['name', 'code'].forEach(id => {
+    $(id).addEventListener('input', e => { if (!e.inputType || e.inputType === 'insertReplacementText') tryAutofill(id); });
+    $(id).addEventListener('change', () => tryAutofill(id));
+  });
+
+  ['requiredQty', 'price'].forEach(id => $(id).addEventListener('input', updatePreview));
+  $('search').addEventListener('input', render);
+  $('companyFilter').addEventListener('change', render);
+  $('reqSearch').addEventListener('input', renderRequired);
+  $('reqCompany').addEventListener('change', renderRequired);
+
+  $('reqExcelBtn').addEventListener('click', () => run('xlsx', requiredListReport));
+  $('reqPdfBtn').addEventListener('click', () => run('pdf', requiredListReport));
+  $('monthlyBtn').addEventListener('click', () => run('xlsx', monthlyReport));
+  $('monthlyPdfBtn').addEventListener('click', () => run('pdf', monthlyReport));
+  $('quarterlyBtn').addEventListener('click', () => run('xlsx', quarterlyReport));
+  $('quarterlyPdfBtn').addEventListener('click', () => run('pdf', quarterlyReport));
+  $('rangeBtn').addEventListener('click', () => run('xlsx', rangeReport));
+  $('rangePdfBtn').addEventListener('click', () => run('pdf', rangeReport));
+
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const v = b.dataset.view;
+    ['inventory', 'required', 'reports', 'auto'].forEach(n => $(n + 'View').classList.toggle('hidden', v !== n));
+  }));
+
+  $('year').value = new Date().getFullYear();
+  render();
+  AUTO_UI.init();
+  STOCK.init();
+}
+
+
+/* ================= Auto Count: offline Excel reader + consumables report ================= */
+const AUTO = (() => {
+  const dec = new TextDecoder('utf-8');
+  const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+  const xmlUn = s => String(s ?? '')
+    .replace(/&(#x[0-9A-Fa-f]+|#\d+|amp|lt|gt|quot|apos);/g, (m, e) => e[0] === '#'
+      ? String.fromCodePoint(e[1] === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : ENT[e])
+    .replace(/_x([0-9A-Fa-f]{4})_/g, (m, h) => String.fromCharCode(parseInt(h, 16)));
+  const attr = (tag, name) => { const m = new RegExp('(?:^|\\s)' + name + '="([^"]*)"').exec(tag); return m ? m[1] : ''; };
+  const H = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const colIdx = ref => { let n = 0; for (const ch of ref) { const c = ch.charCodeAt(0); if (c < 65 || c > 90) break; n = n * 26 + (c - 64); } return n; };
+
+  /* ---------- zip ---------- */
+  async function inflate(u8) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('NO_INFLATE');
+    const stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  function zipDir(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf);
+    if (u8.length < 22) throw new Error('NOT_XLSX');
+    let p = u8.length - 22;
+    const min = Math.max(0, u8.length - 22 - 65535);
+    while (p >= min && dv.getUint32(p, true) !== 0x06054b50) p--;
+    if (p < min) throw new Error('NOT_XLSX');
+    const n = dv.getUint16(p + 10, true);
+    let off = dv.getUint32(p + 16, true);
+    const entries = {};
+    for (let i = 0; i < n && off + 46 <= u8.length; i++) {
+      if (dv.getUint32(off, true) !== 0x02014b50) break;
+      const nl = dv.getUint16(off + 28, true), el = dv.getUint16(off + 30, true), cl = dv.getUint16(off + 32, true);
+      const name = dec.decode(u8.subarray(off + 46, off + 46 + nl));
+      entries[name.toLowerCase()] = { method: dv.getUint16(off + 10, true), csize: dv.getUint32(off + 20, true), lho: dv.getUint32(off + 42, true) };
+      off += 46 + nl + el + cl;
+    }
+    return { u8, dv, entries };
+  }
+  async function zipRead(z, name) {
+    const e = z.entries[name.toLowerCase()];
+    if (!e) return null;
+    const nl = z.dv.getUint16(e.lho + 26, true), el = z.dv.getUint16(e.lho + 28, true);
+    const start = e.lho + 30 + nl + el;
+    const data = z.u8.subarray(start, start + e.csize);
+    return dec.decode(e.method === 0 ? data : await inflate(data));
+  }
+
+  /* ---------- workbook ---------- */
+  async function open(buf) {
+    const z = zipDir(buf);
+    const wb = await zipRead(z, 'xl/workbook.xml');
+    if (!wb) throw new Error('NOT_XLSX');
+    const rels = await zipRead(z, 'xl/_rels/workbook.xml.rels') || '';
+    const relMap = {};
+    for (const m of rels.matchAll(/<Relationship\b[^>]*>/g)) {
+      const id = attr(m[0], 'Id'), t = attr(m[0], 'Target');
+      if (id && t) relMap[id] = t.startsWith('/') ? t.slice(1) : 'xl/' + t;
+    }
+    const sheets = [];
+    for (const m of wb.matchAll(/<sheet\b[^>]*>/g)) {
+      const path = relMap[attr(m[0], 'r:id')];
+      if (path) sheets.push({ name: xmlUn(attr(m[0], 'name')), path });
+    }
+    return { z, sheets, date1904: /<workbookPr\b[^>]*date1904="(1|true)"/.test(wb), sst: null, cache: {} };
+  }
+  function textOf(inner) {
+    let s = '';
+    for (const m of inner.replace(/<rPh\b[\s\S]*?<\/rPh>/g, '').matchAll(/<t\b[^>]*?(?:\/>|>([\s\S]*?)<\/t>)/g)) s += m[1] || '';
+    return xmlUn(s);
+  }
+  async function strings(w) {
+    if (w.sst) return w.sst;
+    const x = await zipRead(w.z, 'xl/sharedStrings.xml') || '';
+    const out = [];
+    for (const m of x.matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)) out.push(textOf(m[1] || ''));
+    return (w.sst = out);
+  }
+  /* Rows of one sheet: [{ r: rowNumber, c: { columnNumber: value } }] */
+  async function sheetRows(w, sheetName) {
+    if (w.cache[sheetName]) return w.cache[sheetName];
+    const sh = w.sheets.find(s => s.name === sheetName);
+    if (!sh) return [];
+    const x = await zipRead(w.z, sh.path);
+    if (x == null) return [];
+    const strs = await strings(w);
+    const out = [];
+    let auto = 0;
+    for (const rm of x.matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)) {
+      const rnum = Number(attr(rm[1], 'r')) || auto + 1;
+      auto = rnum;
+      if (!rm[2]) continue;
+      const cells = {};
+      let next = 0, any = false;
+      for (const cm of rm[2].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+        const ref = attr(cm[1], 'r');
+        const col = ref ? colIdx(ref) : next + 1;
+        next = col;
+        if (cm[2] === undefined) continue;
+        const t = attr(cm[1], 't');
+        const vm = /<v\b[^>]*>([\s\S]*?)<\/v>/.exec(cm[2]);
+        let v = '';
+        if (t === 's') v = vm ? (strs[Number(vm[1])] ?? '') : '';
+        else if (t === 'inlineStr') v = textOf(cm[2]);
+        else if (t === 'e') v = '';
+        else if (t === 'str') v = vm ? xmlUn(vm[1]) : '';
+        else if (t === 'b') v = '';
+        else if (vm && vm[1] !== '') { const n = Number(vm[1]); v = Number.isFinite(n) ? n : ''; }
+        if (typeof v === 'string') v = v.replace(/\s+/g, ' ').trim();
+        if (v !== '') { cells[col] = v; any = true; }
+      }
+      if (any) out.push({ r: rnum, c: cells });
+    }
+    return (w.cache[sheetName] = out);
+  }
+
+  /* ---------- dates (kept as 'YYYY-MM-DD' strings) ---------- */
+  const pad = n => String(n).padStart(2, '0');
+  const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  const isoOf = (y, m, d) => {
+    if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+    const t = new Date(Date.UTC(y, m - 1, d));
+    return t.getUTCMonth() === m - 1 ? `${y}-${pad(m)}-${pad(d)}` : null;
+  };
+  const dayNo = iso => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000;
+  const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const fullYear = y => (y < 100 ? 2000 + y : y);
+  /* A date typed without a year takes the year that puts it closest to the previous row's date */
+  function nearYear(m, d, hint) {
+    const hy = +hint.slice(0, 4), hn = dayNo(hint);
+    let best = null, gap = Infinity;
+    for (const y of [hy - 1, hy, hy + 1]) {
+      const iso = isoOf(y, m, d);
+      if (iso && Math.abs(dayNo(iso) - hn) < gap) { gap = Math.abs(dayNo(iso) - hn); best = iso; }
+    }
+    return best;
+  }
+  function parseDate(v, d1904, hint) {
+    if (typeof v === 'number') {
+      if (v < 20000 || v > 80000) return null;
+      const t = new Date(Math.round((Math.floor(v) - 25569 + (d1904 ? 1462 : 0)) * 86400000));
+      return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
+    }
+    const s = String(v ?? '').trim();
+    if (!s) return null;
+    let m;
+    if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s))) return isoOf(+m[1], +m[2], +m[3]);
+    if ((m = /^(\d{1,2})[-\s\/.]+([A-Za-z]{3,9})\.?(?:[-\s\/.,]+(\d{2,4}))?$/.exec(s))) {
+      const mo = MON.indexOf(m[2].slice(0, 3).toLowerCase()) + 1;
+      if (!mo) return null;
+      return m[3] ? isoOf(fullYear(+m[3]), mo, +m[1]) : nearYear(mo, +m[1], hint || todayIso());
+    }
+    if ((m = /^([A-Za-z]{3,9})\.?[-\s\/.]+(\d{1,2})(?:[-\s\/.,]+(\d{2,4}))?$/.exec(s))) {
+      const mo = MON.indexOf(m[1].slice(0, 3).toLowerCase()) + 1;
+      if (!mo) return null;
+      return m[3] ? isoOf(fullYear(+m[3]), mo, +m[2]) : nearYear(mo, +m[2], hint || todayIso());
+    }
+    if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/.exec(s))) return isoOf(fullYear(+m[3]), +m[2], +m[1]);
+    return null;
+  }
+
+  /* ---------- reading one sheet ---------- */
+  function mapCols(rows) {
+    for (const row of rows.slice(0, 25)) {
+      const cols = {};
+      for (const [ci, v] of Object.entries(row.c)) {
+        if (typeof v !== 'string') continue;
+        const h = H(v);
+        if (cols.staff === undefined && /staff/.test(h)) cols.staff = +ci;
+        else if (cols.name === undefined && /eng/.test(h) && /name/.test(h)) cols.name = +ci;
+        else if (cols.dept === undefined && /^dep/.test(h)) cols.dept = +ci;
+        else if (cols.req === undefined && /^r[a-z]*q/.test(h) && !/name|requestor/.test(h)) cols.req = +ci;
+        else if (cols.entity === undefined && /^entit/.test(h)) cols.entity = +ci;
+        else if (cols.card === undefined && /^card/.test(h)) cols.card = +ci;
+      }
+      if (cols.staff !== undefined) return { cols, headRow: row.r };
+    }
+    return null;
+  }
+  /* kind: 'mix' = the shared ENBD/GS sheet, 'ei' = the EI sheet */
+  async function extract(w, sheetName, kind, source) {
+    const rows = await sheetRows(w, sheetName);
+    const map = mapCols(rows);
+    if (!map) return { rows: [], error: 'NO_HEADER' };
+    const { cols, headRow } = map;
+    const out = [];
+    let prev = null;
+    for (const row of rows) {
+      if (row.r <= headRow) continue;
+      let staff = row.c[cols.staff];
+      if (staff === undefined || staff === '' || /staff/i.test(String(staff))) continue;
+      const date = cols.req !== undefined ? parseDate(row.c[cols.req], w.date1904, prev) : null;
+      if (date) prev = date;
+      const ent = kind === 'ei' ? 'EI' : (cols.entity !== undefined ? String(row.c[cols.entity] ?? '').trim().toUpperCase() : '');
+      out.push({
+        staff, name: String(row.c[cols.name] ?? ''), dept: String(row.c[cols.dept] ?? ''),
+        entity: ent, entityInferred: false, date, dateEst: false, source, kind, order: out.length,
+        card: cols.card !== undefined ? row.c[cols.card] : undefined
+      });
+    }
+    /* A blank date takes the date of the nearest dated row above it (below, for rows before the first date) */
+    let last = null;
+    out.forEach(r => { if (r.date) last = r.date; else if (last) { r.date = last; r.dateEst = true; } });
+    let nextD = null;
+    for (let i = out.length - 1; i >= 0; i--) { if (!out[i].dateEst && out[i].date) nextD = out[i].date; else if (!out[i].date && nextD) { out[i].date = nextD; out[i].dateEst = true; } }
+    return { rows: out, noDateCol: cols.req === undefined, noEntityCol: kind === 'mix' && cols.entity === undefined };
+  }
+
+  /* Blank entity: same department elsewhere decides; otherwise "services" in the department = GS, else ENBD */
+  function inferEntities(all) {
+    const byDept = new Map();
+    all.forEach(r => {
+      const k = H(r.dept);
+      if (r.kind !== 'mix' || !r.entity || !k) return;
+      const m = byDept.get(k) || {};
+      m[r.entity] = (m[r.entity] || 0) + 1;
+      byDept.set(k, m);
+    });
+    all.forEach(r => {
+      if (r.kind !== 'mix' || r.entity) return;
+      const m = byDept.get(H(r.dept));
+      r.entity = m ? Object.entries(m).sort((a, b) => b[1] - a[1])[0][0] : (/services/i.test(r.dept) ? 'GS' : 'ENBD');
+      r.entityInferred = true;
+    });
+  }
+
+  const rank = (list, v) => { const i = list.indexOf(v); return i < 0 ? list.length : i; };
+  const ENT_ORDER = ['ENBD', 'GS', 'EI'], SRC_ORDER = ['NJ', 'REP', 'FTC'];
+
+  /* files: [{ w, name, source, mixSheet, eiSheet }]  ->  filtered rows + count matrix */
+  async function compute(files, from, to, entity) {
+    const all = [], warnings = [];
+    for (const f of files) {
+      for (const [sheet, kind] of [[f.mixSheet, 'mix'], [f.eiSheet, 'ei']]) {
+        if (!sheet) continue;
+        const res = await extract(f.w, sheet, kind, f.source);
+        if (res.error) { warnings.push({ type: 'NO_HEADER', file: f.name, sheet }); continue; }
+        if (res.noDateCol) warnings.push({ type: 'NO_DATE_COL', file: f.name, sheet });
+        all.push(...res.rows);
+      }
+    }
+    inferEntities(all);
+    const undated = all.filter(r => !r.date).length;
+    const allEntities = [...new Set(all.map(r => r.entity))].sort((a, b) => rank(ENT_ORDER, a) - rank(ENT_ORDER, b) || a.localeCompare(b));
+    const rows = all.filter(r => r.date && r.date >= from && r.date <= to && (!entity || r.entity === entity));
+    const entities = entity ? [entity] : [...new Set(rows.map(r => r.entity))].sort((a, b) => rank(ENT_ORDER, a) - rank(ENT_ORDER, b) || a.localeCompare(b));
+    const sources = [...new Set(files.map(f => f.source))].sort((a, b) => rank(SRC_ORDER, a) - rank(SRC_ORDER, b) || a.localeCompare(b));
+    const matrix = {};
+    sources.forEach(s => { matrix[s] = {}; entities.forEach(e => { matrix[s][e] = 0; }); });
+    rows.forEach(r => { matrix[r.source][r.entity]++; });
+    rows.sort((a, b) => a.date.localeCompare(b.date) || rank(SRC_ORDER, a.source) - rank(SRC_ORDER, b.source) || a.order - b.order);
+    const real = rows.filter(r => !r.dateEst).map(r => r.date).sort();
+    return {
+      rows, entities, allEntities, entityFilter: entity || '', sources, matrix, from, to, undated, warnings,
+      minDate: real[0] || null, maxDate: real[real.length - 1] || null,
+      estDates: rows.filter(r => r.dateEst).length, estEntities: rows.filter(r => r.entityInferred).length,
+      files: files.map(f => ({ source: f.source, name: f.name }))
+    };
+  }
+
+  /* ---------- English Excel report (Summary + one sheet per entity) ---------- */
+  const x = s => String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]))
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const colL = n => { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const fmtD = iso => (iso ? `${iso.slice(8, 10)}-${MONTHS[+iso.slice(5, 7) - 1]}-${iso.slice(0, 4)}` : '-');
+  const ST = { title: 1, metaL: 2, metaV: 3, head: 4, txt: 5, ctr: 6, id: 7, date: 8, txtZ: 9, ctrZ: 10, idZ: 11, dateZ: 12,
+    dateHL: 13, ctrHL: 14, totL: 15, totN: 16, cnt: 17, rowL: 18 };
+  const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="1"><numFmt numFmtId="164" formatCode="dd\\-mmm\\-yyyy"/></numFmts>
+<fonts count="5">
+<font><sz val="11"/><color rgb="FF172033"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="16"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="11"/><color rgb="FF475569"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font>
+<font><b/><sz val="12"/><color rgb="FF10233D"/><name val="Calibri"/><family val="2"/></font>
+</fonts>
+<fills count="8">
+<fill><patternFill patternType="none"/></fill>
+<fill><patternFill patternType="gray125"/></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FF10233D"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FF2563EB"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFF1F5FB"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFE0E7FF"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFFFE66D"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFFFC9A3"/><bgColor indexed="64"/></patternFill></fill>
+</fills>
+<borders count="3">
+<border><left/><right/><top/><bottom/><diagonal/></border>
+<border><left style="thin"><color rgb="FFD5DCE7"/></left><right style="thin"><color rgb="FFD5DCE7"/></right><top style="thin"><color rgb="FFD5DCE7"/></top><bottom style="thin"><color rgb="FFD5DCE7"/></bottom><diagonal/></border>
+<border><left style="thin"><color rgb="FFD5DCE7"/></left><right style="thin"><color rgb="FFD5DCE7"/></right><top style="medium"><color rgb="FF2563EB"/></top><bottom style="medium"><color rgb="FF2563EB"/></bottom><diagonal/></border>
+</borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="19">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="1" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="1" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="6" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="7" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="4" fillId="5" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="3" fontId="4" fillId="5" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+
+  const cS = (ref, v, s) => `<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  const cN = (ref, v, s) => `<c r="${ref}" s="${s}"><v>${Number(v) || 0}</v></c>`;
+  const cB = (ref, s) => `<c r="${ref}" s="${s}"/>`;
+  const cF = (ref, f, v, s) => `<c r="${ref}" s="${s}"><f>${f}</f><v>${v}</v></c>`;
+
+  function sheetXml({ widths, rows, merges, freeze, filter, landscape }) {
+    const lastL = colL(widths.length);
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+<dimension ref="A1:${lastL}${Math.max(1, rows.length)}"/>
+<sheetViews><sheetView workbookViewId="0" showGridLines="0">${freeze ? `<pane ySplit="${freeze}" topLeftCell="A${freeze + 1}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${freeze + 1}" sqref="A${freeze + 1}"/>` : ''}</sheetView></sheetViews>
+<sheetFormatPr defaultRowHeight="15"/>
+<cols>${widths.map((wd, i) => `<col min="${i + 1}" max="${i + 1}" width="${wd}" customWidth="1"/>`).join('')}</cols>
+<sheetData>${rows.join('')}</sheetData>
+${filter ? `<autoFilter ref="${filter}"/>` : ''}${merges.length ? `<mergeCells count="${merges.length}">${merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>` : ''}
+<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.6" header="0.3" footer="0.3"/>
+<pageSetup paperSize="9" orientation="${landscape ? 'landscape' : 'portrait'}" fitToWidth="1" fitToHeight="0"/>
+<headerFooter><oddFooter>&amp;L&amp;8Stock Keeper&amp;C&amp;8Consumables Count Report&amp;R&amp;8Page &amp;P of &amp;N</oddFooter></headerFooter>
+</worksheet>`;
+  }
+  const rowX = (r, cells, ht) => `<row r="${r}"${ht ? ` ht="${ht}" customHeight="1"` : ''}>${cells.join('')}</row>`;
+
+  function summarySheet(res) {
+    const ents = res.entities, nCols = Math.max(ents.length + 2, 4), lastL = colL(nCols);
+    const rows = [], merges = [`A1:${lastL}1`];
+    rows.push(rowX(1, Array.from({ length: nCols }, (_, i) => (i ? cB(colL(i + 1) + '1', ST.title) : cS('A1', 'Consumables Count Report', ST.title))), 32));
+    const meta = [
+      ['Entity', res.entityFilter || 'All Entities'],
+      ['Period', `${fmtD(res.from)} to ${fmtD(res.to)}`],
+      ['Data covers', res.minDate ? `${fmtD(res.minDate)} to ${fmtD(res.maxDate)}` : '-'],
+      ...res.sources.map(sc => [`${sc} file`, (res.files.find(f => f.source === sc) || {}).name || '-']),
+      ['Generated', new Date().toLocaleString('en-GB')]
+    ];
+    meta.forEach(([k, v], i) => { const r = 2 + i; rows.push(rowX(r, [cS('A' + r, k, ST.metaL), cS('B' + r, v, ST.metaV)], 18)); merges.push(`B${r}:${lastL}${r}`); });
+    const head = meta.length + 3, totC = ents.length + 2;
+    rows.push(rowX(head - 1, []));
+    rows.push(rowX(head, [cS('A' + head, 'Source', ST.head), ...ents.map((e, i) => cS(colL(i + 2) + head, e, ST.head)), cS(colL(totC) + head, 'Total', ST.head)], 26));
+    res.sources.forEach((s, n) => {
+      const r = head + 1 + n;
+      const sum = ents.reduce((a, e) => a + res.matrix[s][e], 0);
+      rows.push(rowX(r, [cS('A' + r, s, ST.rowL), ...ents.map((e, i) => cN(colL(i + 2) + r, res.matrix[s][e], ST.cnt)),
+        ents.length ? cF(colL(totC) + r, `SUM(B${r}:${colL(totC - 1)}${r})`, sum, ST.totN) : cN(colL(totC) + r, 0, ST.totN)], 22));
+    });
+    const first = head + 1, lastR = head + res.sources.length, tot = lastR + 1;
+    rows.push(rowX(tot, [cS('A' + tot, 'TOTAL', ST.totL),
+      ...ents.map((e, i) => { const L = colL(i + 2); return cF(L + tot, `SUM(${L}${first}:${L}${lastR})`, res.sources.reduce((a, s) => a + res.matrix[s][e], 0), ST.totN); }),
+      cF(colL(totC) + tot, `SUM(${colL(totC)}${first}:${colL(totC)}${lastR})`, res.rows.length, ST.totN)], 24));
+    return sheetXml({ widths: Array.from({ length: nCols }, (_, i) => (i ? 16 : 18)), rows, merges, freeze: 0, landscape: false });
+  }
+
+  function detailSheet(res, entity) {
+    const list = res.rows.filter(r => r.entity === entity);
+    const heads = ['#', 'Staff #', 'English Name', 'Department', 'Entity', 'Request Date', 'Source'];
+    const widths = [6, 13, 38, 42, 10, 15, 10], lastL = colL(heads.length), HEAD = 4;
+    const rows = [];
+    rows.push(rowX(1, heads.map((h, i) => (i ? cB(colL(i + 1) + '1', ST.title) : cS('A1', `${entity} - Consumables List`, ST.title))), 30));
+    rows.push(rowX(2, [cS('A2', `Period: ${fmtD(res.from)} to ${fmtD(res.to)}      Total: ${list.length}`, ST.metaL)], 18));
+    rows.push(rowX(3, []));
+    rows.push(rowX(HEAD, heads.map((h, i) => cS(colL(i + 1) + HEAD, h, ST.head)), 26));
+    list.forEach((it, n) => {
+      const r = HEAD + 1 + n, z = n % 2 === 1;
+      const numeric = typeof it.staff === 'number' || /^\d{1,15}$/.test(String(it.staff));
+      rows.push(rowX(r, [
+        cN('A' + r, n + 1, z ? ST.idZ : ST.id),
+        numeric ? cN('B' + r, it.staff, z ? ST.idZ : ST.id) : cS('B' + r, it.staff, z ? ST.ctrZ : ST.ctr),
+        cS('C' + r, it.name, z ? ST.txtZ : ST.txt),
+        cS('D' + r, it.dept, z ? ST.txtZ : ST.txt),
+        cS('E' + r, it.entity, it.entityInferred ? ST.ctrHL : (z ? ST.ctrZ : ST.ctr)),
+        cN('F' + r, dayNo(it.date) + 25569, it.dateEst ? ST.dateHL : (z ? ST.dateZ : ST.date)),
+        cS('G' + r, it.source, z ? ST.ctrZ : ST.ctr)
+      ], 19));
+    });
+    return sheetXml({ widths, rows, merges: [`A1:${lastL}1`, `A2:${lastL}2`], freeze: HEAD,
+      filter: list.length ? `A${HEAD}:${lastL}${HEAD + list.length}` : '', landscape: true });
+  }
+
+  function buildReport(res, zip) {
+    const names = ['Summary', ...res.entities.map(e => e.replace(/[\\\/?*\[\]:]/g, '-').slice(0, 31) || 'Entity')];
+    const sheets = [summarySheet(res), ...res.entities.map(e => detailSheet(res, e))];
+    const files = [
+      { name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>` },
+      { name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+      { name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${names.map((n, i) => `<sheet name="${x(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+      { name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+      { name: 'xl/styles.xml', data: STYLES },
+      ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: s }))
+    ];
+    return zip(files);
+  }
+
+  /* ---------- stock deduction ---------- */
+  /* A card row is used up when Card # is blank, a card number, "Sent" or "N/A"; any other word (Photo, ID Card...) is not */
+  function cardUsed(v) {
+    if (v === undefined || v === null || v === '' || typeof v === 'number') return true;
+    const s = String(v).trim();
+    return !s || /^\d+$/.test(s) || /^(sent|#?n\s*\/?\s*a)$/i.test(s);
+  }
+  /* Requirements sheet: Item Type, Quantity, Date, Entity */
+  async function extractReq(w, sheetName, source) {
+    const rows = await sheetRows(w, sheetName);
+    let cols = null, headRow = 0;
+    for (const row of rows.slice(0, 25)) {
+      const c = {};
+      for (const [ci, v] of Object.entries(row.c)) {
+        if (typeof v !== 'string') continue;
+        const h = H(v);
+        if (c.type === undefined && /^item/.test(h)) c.type = +ci;
+        else if (c.qty === undefined && /^(quant|qty)/.test(h)) c.qty = +ci;
+        else if (c.date === undefined && /^date/.test(h)) c.date = +ci;
+        else if (c.entity === undefined && /^entit/.test(h)) c.entity = +ci;
+      }
+      if (c.type !== undefined && c.qty !== undefined) { cols = c; headRow = row.r; break; }
+    }
+    if (!cols) return { rows: [], error: 'NO_HEADER' };
+    const out = [];
+    let prev = null;
+    for (const row of rows) {
+      if (row.r <= headRow) continue;
+      const type = String(row.c[cols.type] ?? '').trim();
+      const qty = Number(row.c[cols.qty]);
+      if (!type || !(qty > 0)) continue;
+      const date = cols.date !== undefined ? parseDate(row.c[cols.date], w.date1904, prev) : null;
+      if (date) prev = date;
+      out.push({ type, qty, date, entity: String(row.c[cols.entity] ?? '').trim().toUpperCase(), source });
+    }
+    let last = null;
+    out.forEach(r => { if (r.date) last = r.date; else if (last) r.date = last; });
+    return { rows: out, noDateCol: cols.date === undefined, noEntityCol: cols.entity === undefined };
+  }
+  /* files: [{ w, name, source, mixSheet, eiSheet, reqSheet }] -> every card row and requirement row, all dates */
+  async function collect(files) {
+    const cards = [], reqs = [], warnings = [];
+    for (const f of files) {
+      for (const [sheet, kind] of [[f.mixSheet, 'mix'], [f.eiSheet, 'ei']]) {
+        if (!sheet) continue;
+        const res = await extract(f.w, sheet, kind, f.source);
+        if (res.error) { warnings.push({ type: 'NO_HEADER', file: f.name, sheet }); continue; }
+        if (res.noDateCol) warnings.push({ type: 'NO_DATE_COL', file: f.name, sheet });
+        cards.push(...res.rows);
+      }
+      if (f.reqSheet) {
+        const res = await extractReq(f.w, f.reqSheet, f.source);
+        if (res.error) warnings.push({ type: 'NO_REQ_HEADER', file: f.name, sheet: f.reqSheet });
+        else reqs.push(...res.rows);
+      }
+    }
+    inferEntities(cards);
+    return { cards: cards.filter(r => cardUsed(r.card)), skipped: cards.filter(r => !cardUsed(r.card)).length, reqs, warnings };
+  }
+
+  /* ---------- guesses for the file list ---------- */
+  function guessSource(fileName) {
+    const n = fileName.toUpperCase();
+    if (/^NJ|[^A-Z]NJ[^A-Z]/.test(n)) return 'NJ';
+    if (/^FTC|[^A-Z]FTC[^A-Z]/.test(n)) return 'FTC';
+    if (/^(WS|REP)|[^A-Z](WS|REP)[^A-Z]/.test(n)) return 'REP';
+    return '';
+  }
+  function guessSheet(names, kind) {
+    const live = names.filter(n => !/old/i.test(n));
+    const pick = list => { for (const want of list) { const hit = live.find(n => H(n) === want); if (hit) return hit; } return ''; };
+    if (kind === 'req') return live.find(n => /requirement/i.test(n)) || '';
+    if (kind === 'ei') return pick(['ei', 'eib']) || live.find(n => /^ei/i.test(n)) || '';
+    return pick(['nbd-gs', 'enbd', 'enbd-gs', 'nbd', 'enbd gs']) || live.find(n => /nbd/i.test(n)) || '';
+  }
+
+  return { open, compute, collect, cardUsed, buildReport, guessSource, guessSheet, fmtD, todayIso };
+})();
+
+
+/* ---------------- Auto Count tab ---------------- */
+const AUTO_UI = (() => {
+  let files = [];      // [{ id, name, w, sheets, source, mixSheet, eiSheet }]
+  let lastRes = null;
+  const SOURCES = ['NJ', 'REP', 'FTC'];
+
+  function msg(text, ok) {
+    const m = $('autoMsg');
+    m.textContent = text || '';
+    m.classList.toggle('hidden', !text);
+    m.classList.toggle('ok', !!ok);
+  }
+  function opts(list, selected, emptyLabel) {
+    return (emptyLabel !== undefined ? `<option value="">${esc(emptyLabel)}</option>` : '') +
+      list.map(v => `<option value="${esc(v)}"${v === selected ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  }
+  function renderFiles() {
+    $('autoFileList').innerHTML = files.map(f => `<div class="fileCard">
+      <div class="fileHead"><b title="${esc(f.name)}">${esc(f.name)}</b><button type="button" data-rm="${f.id}">${T('Remove', 'إزالة')}</button></div>
+      <div class="fileSel">
+        <label>${T('Source', 'المصدر')}<select data-f="${f.id}" data-k="source">${opts(SOURCES, f.source)}</select></label>
+        <label>${T('ENBD / GS sheet', 'شيت ENBD / GS')}<select data-f="${f.id}" data-k="mixSheet">${opts(f.sheets, f.mixSheet, T('- none -', '- لا يوجد -'))}</select></label>
+        <label>${T('EI sheet', 'شيت EI')}<select data-f="${f.id}" data-k="eiSheet">${opts(f.sheets, f.eiSheet, T('- none -', '- لا يوجد -'))}</select></label>
+      </div></div>`).join('');
+  }
+  /* Entity list comes from what the chosen sheets actually contain */
+  let entList = [];
+  function fillEntities() {
+    const s = $('autoEntity'), cur = s.value;
+    s.innerHTML = `<option value="">${T('All Entities', 'كل الكيانات')}</option>` + entList.map(e => `<option value="${esc(e)}">${esc(e)}</option>`).join('');
+    if (entList.includes(cur)) s.value = cur;
+  }
+  async function refreshEntities() {
+    try { entList = files.length ? (await AUTO.compute(files.filter(f => f.mixSheet || f.eiSheet), '0000-01-01', '9999-12-31')).allEntities : []; }
+    catch (e) { entList = []; }
+    fillEntities();
+  }
+  function errText(e, name) {
+    if (e && e.message === 'NO_INFLATE') return T('This browser is too old to read Excel files. Open the app in an up-to-date Chrome or Edge.', 'المتصفح ده قديم ومش بيقرا ملفات Excel. افتح التطبيق على Chrome أو Edge محدّث.');
+    return T(`"${name}" could not be read. Only .xlsx / .xlsm files are supported; if it is .xls or .xlsb, open it in Excel and use Save As .xlsx.`,
+      `الملف «${name}» ماتقراش. المدعوم .xlsx و .xlsm بس؛ لو الملف .xls أو .xlsb افتحه في Excel واعمل Save As بصيغة .xlsx.`);
+  }
+  async function addFiles(list) {
+    msg('');
+    for (const file of list) {
+      try {
+        const w = await AUTO.open(await file.arrayBuffer());
+        const sheets = w.sheets.map(s => s.name);
+        const used = files.map(f => f.source);
+        files = files.filter(f => f.name !== file.name);
+        files.push({
+          id: String(Date.now()) + Math.random().toString(36).slice(2, 7), name: file.name, w, sheets,
+          source: AUTO.guessSource(file.name) || SOURCES.find(s => !used.includes(s)) || SOURCES[0],
+          mixSheet: AUTO.guessSheet(sheets, 'mix'), eiSheet: AUTO.guessSheet(sheets, 'ei')
+        });
+      } catch (e) { msg(errText(e, file.name)); }
+    }
+    lastRes = null;
+    $('autoResult').innerHTML = '';
+    renderFiles();
+    await refreshEntities();
+  }
+
+  async function run() {
+    msg('');
+    if (!files.length) { msg(T('Choose the Excel files first.', 'اختار ملفات الإكسيل الأول.')); return null; }
+    const from = $('autoFrom').value, to = $('autoTo').value;
+    if (!from || !to) { msg(T('Select both dates.', 'اختر تاريخ البداية والنهاية.')); return null; }
+    if (from > to) { msg(T('From date must be before To date.', 'تاريخ البداية يجب أن يسبق تاريخ النهاية.')); return null; }
+    const dup = files.map(f => f.source).find((s, i, a) => a.indexOf(s) !== i);
+    if (dup) { msg(T(`Two files are set to the same source (${dup}). Give each file its own source.`, `فيه ملفين متحددين على نفس المصدر (${dup}). خلّي لكل ملف مصدر مختلف.`)); return null; }
+    if (files.some(f => !f.mixSheet && !f.eiSheet)) { msg(T('Pick at least one sheet for every file.', 'اختار شيت واحد على الأقل لكل ملف.')); return null; }
+    try {
+      lastRes = await AUTO.compute(files, from, to, $('autoEntity').value);
+    } catch (e) { msg(errText(e, '')); return null; }
+    renderResult();
+    return lastRes;
+  }
+
+  function renderResult() {
+    const r = lastRes;
+    if (!r) return;
+    const warn = r.warnings.map(w => w.type === 'NO_HEADER'
+      ? T(`No "Staff #" column found in sheet "${w.sheet}" of ${w.file}; it was skipped.`, `مفيش عمود "Staff #" في شيت «${w.sheet}» من ${w.file}، فاتتخطى.`)
+      : T(`No request-date column found in sheet "${w.sheet}" of ${w.file}; its rows cannot be placed in a period.`, `مفيش عمود تاريخ الطلب في شيت «${w.sheet}» من ${w.file}، فصفوفه مش هتدخل في أي فترة.`));
+    if (r.undated) warn.push(T(`${r.undated} rows have no date anywhere near them and were left out.`, `${r.undated} صف مفيش أي تاريخ قريب منهم فماتحسبوش.`));
+    if (warn.length) msg(warn.join(' '));
+    if (!r.rows.length) { $('autoResult').innerHTML = `<p class="emptyRow">${T('No printed cards found for this entity in this period.', 'مفيش بطاقات مطبوعة للكيان ده في الفترة دي.')}</p>`; return; }
+    const colTot = e => r.sources.reduce((a, s) => a + r.matrix[s][e], 0);
+    const rowTot = s => r.entities.reduce((a, e) => a + r.matrix[s][e], 0);
+    $('autoResult').innerHTML = `<p class="autoMeta">
+      <b>${T('Entity', 'الكيان')}:</b> ${esc(r.entityFilter || T('All Entities', 'كل الكيانات'))}<br>
+      <b>${T('Period', 'الفترة')}:</b> <bdi dir="ltr">${AUTO.fmtD(r.from)} → ${AUTO.fmtD(r.to)}</bdi><br>
+      <b>${T('Data covers', 'الداتا بتغطي')}:</b> <bdi dir="ltr">${r.minDate ? AUTO.fmtD(r.minDate) + ' → ' + AUTO.fmtD(r.maxDate) : '-'}</bdi><br>
+      <b>${T('Total consumables', 'إجمالي المستهلكات')}:</b> ${fmtInt(r.rows.length)}
+      ${r.estDates ? `<br><span class="sw" style="background:#ffe66d"></span>${T(`${r.estDates} rows had no date and took the date of the row above (yellow in the Excel).`, `${r.estDates} صف من غير تاريخ وخدوا تاريخ الصف اللي فوقهم (أصفر في الإكسيل).`)}` : ''}
+      ${r.estEntities ? `<br><span class="sw" style="background:#ffc9a3"></span>${T(`${r.estEntities} rows had no entity and it was worked out from the department (orange in the Excel).`, `${r.estEntities} صف من غير كيان واتحدد من القسم (برتقالي في الإكسيل).`)}` : ''}
+    </p>
+    <div class="tableWrap"><table id="autoTable"><thead><tr><th>${T('Source', 'المصدر')}</th>${r.entities.map(e => `<th>${esc(e)}</th>`).join('')}<th>${T('Total', 'الإجمالي')}</th></tr></thead>
+    <tbody>${r.sources.map(s => `<tr><td>${esc(s)}</td>${r.entities.map(e => `<td>${fmtInt(r.matrix[s][e])}</td>`).join('')}<td class="tot">${fmtInt(rowTot(s))}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td>${T('Total', 'الإجمالي')}</td>${r.entities.map(e => `<td>${fmtInt(colTot(e))}</td>`).join('')}<td>${fmtInt(r.rows.length)}</td></tr></tfoot></table></div>`;
+  }
+
+  async function exportExcel() {
+    const r = await run();
+    if (!r || !r.rows.length) return;
+    const bytes = AUTO.buildReport(r, XLSX_LITE.zip);
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Consumables-Report-${r.entityFilter || 'All'}-${r.from}-to-${r.to}.xlsx`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  function applyLang() {
+    $('tabAuto').textContent = T('Auto Count', 'الجرد التلقائي');
+    $('autoNote').textContent = T('Choose the NJ, REP and FTC Excel files, set the period, and get the consumables count. The files are only read; nothing in them is changed.',
+      'اختار ملفات NJ و REP و FTC، حدد الفترة، وهيطلعلك عدد المستهلكات. الملفات بتتقرا بس ومفيش أي حاجة بتتغير فيها.');
+    $('autoPickText').textContent = T('+ Choose Excel files (NJ, REP, FTC)', '+ اختار ملفات الإكسيل (NJ, REP, FTC)');
+    $('autoEntityLabel').textContent = T('Entity', 'الكيان');
+    fillEntities();
+    $('autoFromLabel').textContent = T('From', 'من تاريخ');
+    $('autoToLabel').textContent = T('To', 'إلى تاريخ');
+    $('autoShowBtn').textContent = T('Show Count', 'اعرض العدد');
+    $('autoExcelBtn').textContent = T('Export Excel', 'تصدير Excel');
+    renderFiles();
+    renderResult();
+  }
+
+  function init() {
+    const to = AUTO.todayIso(), d = new Date();
+    d.setMonth(d.getMonth() - 1);
+    $('autoTo').value = to;
+    $('autoFrom').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    $('autoFiles').addEventListener('change', async e => { const list = [...e.target.files]; e.target.value = ''; await addFiles(list); });
+    $('autoFileList').addEventListener('change', e => {
+      const f = files.find(x => x.id === e.target.dataset.f);
+      if (f && e.target.dataset.k) { f[e.target.dataset.k] = e.target.value; lastRes = null; $('autoResult').innerHTML = ''; refreshEntities(); }
+    });
+    $('autoFileList').addEventListener('click', e => {
+      const id = e.target.dataset.rm;
+      if (!id) return;
+      files = files.filter(f => f.id !== id);
+      lastRes = null; $('autoResult').innerHTML = ''; msg('');
+      renderFiles();
+      refreshEntities();
+    });
+    $('autoEntity').addEventListener('change', () => { lastRes = null; $('autoResult').innerHTML = ''; });
+    $('autoShowBtn').addEventListener('click', run);
+    $('autoExcelBtn').addEventListener('click', exportExcel);
+    applyLang();
+  }
+  return { init, applyLang };
+})();
+
+
+/* ---------------- Update: available stock from the printing files ---------------- */
+const STOCK = (() => {
+  const REQ_TYPES_KEY = 'jardReqTypesV1';
+  const N = s => String(s ?? '').trim().toLowerCase();
+  const sing = s => N(s).replace(/s$/, '');
+  const r2 = n => Math.round(n * 100) / 100;
+  const fmtQ = n => (Number.isInteger(r2(n)) ? fmtInt(r2(n)) : r2(n).toLocaleString('en-US', { maximumFractionDigits: 2 }));
+
+  /* Entity written in the sheets -> entity in the app (EI in the sheets is EIB here) */
+  function toAppEntity(e) {
+    const k = N(e);
+    if (!k) return '';
+    const hit = entities.find(x => N(x) === k);
+    if (hit) return hit;
+    const alias = { ei: 'eib', eib: 'ei' }[k];
+    return (alias && entities.find(x => N(x) === alias)) || '';
+  }
+  /* Does a Requirements "Item Type" belong to this item? Its own setting first, else its name */
+  function reqMatches(item, type) {
+    const t = sing(type);
+    if (!t) return false;
+    if (N(item.reqType)) return sing(item.reqType) === t;
+    return N(item.name).split(/[^a-z0-9]+/).map(sing).includes(t);
+  }
+  const availText = i => fmtQ(i.avail) + (i.availCards !== undefined ? ` <small class="cardsLeft">(${fmtInt(i.availCards)} ${T('cards', 'بطاقة')})</small>` : '');
+  function reqTypes() { return safeParse(storage.getItem(REQ_TYPES_KEY)) || []; }
+
+  /* ---- Remembered files (Chrome / Edge on a computer): pick once, re-read the latest saved version on every Update ---- */
+  const CAN_REMEMBER = typeof window.showOpenFilePicker === 'function' && typeof indexedDB !== 'undefined';
+  function idb(mode, fn) {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('jardFilesV1', 1);
+      req.onupgradeneeded = () => req.result.createObjectStore('h');
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => {
+        const tx = req.result.transaction('h', mode), st = tx.objectStore('h');
+        const r = fn(st);
+        tx.oncomplete = () => { resolve(r && 'result' in r ? r.result : undefined); req.result.close(); };
+        tx.onerror = () => reject(tx.error);
+      };
+    });
+  }
+  const loadHandles = () => idb('readonly', st => st.get('update')).catch(() => null);
+  const saveHandles = hs => idb('readwrite', st => st.put(hs, 'update')).catch(() => {});
+  async function pickHandles() {
+    const hs = await window.showOpenFilePicker({ multiple: true, types: [{ description: 'Excel',
+      accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'], 'application/vnd.ms-excel.sheet.macroEnabled.12': ['.xlsm'] } }] });
+    await saveHandles(hs);
+    showRemembered(hs);
+    return hs;
+  }
+  /* Read permission is asked once per browser session at most; "Allow on every visit" makes it permanent */
+  async function filesFrom(hs) {
+    for (const h of hs) {
+      if ((await h.queryPermission({ mode: 'read' })) !== 'granted' && (await h.requestPermission({ mode: 'read' })) !== 'granted') throw new Error('DENIED');
+    }
+    return Promise.all(hs.map(h => h.getFile()));
+  }
+  function showRemembered(hs) {
+    const el = $('updFilesInfo');
+    if (!el) return;
+    el.textContent = hs && hs.length ? T('Saved files: ', 'الملفات المحفوظة: ') + hs.map(h => h.name).join(' · ') : '';
+    el.classList.toggle('hidden', !(hs && hs.length));
+  }
+  async function runUpdate(forcePick) {
+    let hs = forcePick ? null : await loadHandles();
+    try {
+      if (!hs || !hs.length) hs = await pickHandles();
+      let list;
+      try { list = await filesFrom(hs); }
+      catch (e) {
+        if (e && e.name === 'AbortError') return;
+        /* File moved, renamed or permission refused: choose them again */
+        alert(T('The saved files could not be opened (moved, renamed or access refused). Please choose them again.', 'الملفات المحفوظة ماتفتحتش (اتنقلت أو اتغير اسمها أو الإذن اترفض). اختارها تاني.'));
+        hs = await pickHandles();
+        list = await filesFrom(hs);
+      }
+      await update(list);
+    } catch (e) {
+      if (e && e.name === 'AbortError') return; // picker closed
+      alert(T('Could not read the files: ', 'ماقدرتش أقرا الملفات: ') + (e && e.message || e));
+    }
+  }
+
+  async function openFiles(list) {
+    const files = [], bad = [];
+    for (const file of list) {
+      try {
+        const w = await AUTO.open(await file.arrayBuffer());
+        const names = w.sheets.map(s => s.name);
+        files.push({ w, name: file.name, source: AUTO.guessSource(file.name) || file.name,
+          mixSheet: AUTO.guessSheet(names, 'mix'), eiSheet: AUTO.guessSheet(names, 'ei'), reqSheet: AUTO.guessSheet(names, 'req') });
+      } catch (e) { bad.push(file.name); }
+    }
+    return { files, bad };
+  }
+
+  async function update(list) {
+    const { files, bad } = await openFiles(list);
+    if (!files.length) { showResult({ bad, files: [] }); return; }
+    const data = await AUTO.collect(files);
+    const cards = [], reqs = [], lostEnt = {}, lostType = {};
+    data.cards.forEach(r => { const e = toAppEntity(r.entity); if (e) cards.push({ ...r, app: e }); else lostEnt[r.entity || '?'] = (lostEnt[r.entity || '?'] || 0) + 1; });
+    data.reqs.forEach(r => { const e = toAppEntity(r.entity); if (e) reqs.push({ ...r, app: e }); else lostEnt[r.entity || '?'] = (lostEnt[r.entity || '?'] || 0) + r.qty; });
+    storage.setItem(REQ_TYPES_KEY, JSON.stringify([...new Set([...reqTypes(), ...data.reqs.map(r => r.type)])].sort()));
+
+    const now = new Date().toISOString();
+    const lines = [], noDate = [];
+    items.forEach(i => {
+      const takesCards = !!i.perCard;
+      const myReqs = reqs.filter(r => r.app === i.company && reqMatches(i, r.type));
+      if (!takesCards && !myReqs.length) { delete i.avail; delete i.used; return; }
+      if (!i.date) { noDate.push(i); delete i.avail; delete i.used; return; }
+      const cardCount = takesCards ? cards.filter(r => r.app === i.company && r.date && r.date >= i.date).length : 0;
+      const reqQty = myReqs.filter(r => r.date && r.date >= i.date).reduce((a, r) => a + r.qty, 0);
+      const used = cardCount / Math.max(1, num(i.cardsPerUnit) || 1) + reqQty;
+      i.used = r2(used);
+      i.avail = r2(num(i.qty) - used);
+      /* For rolls (more than one card per unit) also keep the cards left, e.g. 0.99 roll = 496 cards */
+      const cpu = Math.max(1, num(i.cardsPerUnit) || 1);
+      if (takesCards && cpu > 1) i.availCards = Math.round((num(i.qty) - reqQty) * cpu - cardCount); else delete i.availCards;
+      i.updatedAt = now;
+      lines.push({ i, cardCount, reqQty });
+    });
+    /* Requirement types that went to no item of that entity */
+    reqs.forEach(r => {
+      if (!items.some(i => i.company === r.app && reqMatches(i, r.type))) {
+        const k = `${r.app} · ${r.type}`;
+        lostType[k] = (lostType[k] || 0) + r.qty;
+      }
+    });
+    save();
+    render();
+    showResult({ bad, files, lines, noDate, skipped: data.skipped, lostEnt, lostType, warnings: data.warnings });
+  }
+
+  function showResult(r) {
+    const notes = [];
+    (r.bad || []).forEach(n => notes.push(T(`"${n}" could not be read (only .xlsx / .xlsm).`, `الملف «${n}» ماتقراش (المدعوم .xlsx و .xlsm بس).`)));
+    (r.warnings || []).forEach(w => notes.push(T(`Sheet "${w.sheet}" in ${w.file} has no recognisable header row; it was skipped.`, `شيت «${w.sheet}» في ${w.file} مالقيتش فيه صف العناوين، فاتتخطى.`)));
+    (r.files || []).forEach(f => notes.push(T('Read', 'اتقرا') + ` ${f.name}: ` + [f.mixSheet, f.eiSheet, f.reqSheet].filter(Boolean).join(', ')));
+    if (r.skipped) notes.push(T(`${r.skipped} card rows were not counted because Card # says something other than Sent / N/A (e.g. Photo).`, `${r.skipped} صف ماتحسبوش لأن خانة Card # فيها كلمة غير Sent و N/A (زي Photo).`));
+    Object.entries(r.lostEnt || {}).forEach(([e, n]) => notes.push(T(`${n} for entity "${e}" were not counted: no such entity in the app.`, `${n} للكيان «${e}» ماتخصموش لأن الكيان ده مش موجود في التطبيق.`)));
+    Object.entries(r.lostType || {}).forEach(([k, n]) => notes.push(T(`${n} × ${k} from Requirements matched no item. Set "Requirements item type" on the right item.`, `${n} × ${k} من شيت Requirements مالقوش صنف. حدد "نوع الصنف في Requirements" في الصنف الصح.`)));
+    (r.noDate || []).forEach(i => notes.push(T(`${i.company} · ${i.name} has no Last Receipt Date, so nothing was deducted.`, `${i.company} · ${i.name} مالوش آخر تاريخ استلام، فماتخصمش منه حاجة.`)));
+
+    const rows = (r.lines || []).slice().sort((a, b) => a.i.company.localeCompare(b.i.company) || a.i.name.localeCompare(b.i.name));
+    $('updTitle').textContent = T('Stock update', 'تحديث المخزون');
+    $('updBody').innerHTML = (rows.length ? `<div class="tableWrap"><table id="updTable"><thead><tr>
+      <th>${T('Entity', 'الكيان')}</th><th>${T('Item', 'الصنف')}</th><th>${T('Since', 'من تاريخ')}</th><th>${T('Stock', 'المخزون')}</th><th>${T('Used', 'المستهلك')}</th><th>${T('Available', 'المتاح')}</th></tr></thead><tbody>
+      ${rows.map(({ i, cardCount, reqQty }) => `<tr><td>${esc(i.company)}</td><td>${esc(i.name)}</td><td><bdi dir="ltr">${AUTO.fmtD(i.date)}</bdi></td><td>${fmtQ(i.qty)}</td>
+        <td title="${T('Cards', 'بطاقات')}: ${cardCount} · Requirements: ${reqQty}">${fmtQ(i.used)}</td><td class="${i.avail < 0 ? 'neg' : 'availCell'}">${availText(i)}</td></tr>`).join('')}
+      </tbody></table></div>` : `<p class="emptyRow">${T('No item is set to be deducted yet. Edit an item and tick "Deduct with every printed card", or set its Requirements item type.', 'مفيش صنف متحدد إنه يتخصم. عدّل الصنف وعلّم على "يتخصم مع كل بطاقة"، أو حدد نوعه في Requirements.')}</p>`)
+      + (notes.length ? `<ul class="updNotes">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '');
+    if (!$('updDlg').open) $('updDlg').showModal();
+  }
+
+  function init() {
+    $('updateBtn').addEventListener('click', async () => {
+      if (!CAN_REMEMBER) { $('updFiles').click(); return; }
+      $('updateBtn').disabled = true;
+      try { await runUpdate(false); } finally { $('updateBtn').disabled = false; }
+    });
+    $('updPickBtn').classList.toggle('hidden', !CAN_REMEMBER);
+    $('updPickBtn').addEventListener('click', async () => {
+      $('updateBtn').disabled = true;
+      try { await runUpdate(true); } finally { $('updateBtn').disabled = false; }
+    });
+    if (CAN_REMEMBER) loadHandles().then(showRemembered);
+    $('updFiles').addEventListener('change', async e => {
+      const list = [...e.target.files];
+      e.target.value = '';
+      if (!list.length) return;
+      $('updateBtn').disabled = true;
+      try { await update(list); } finally { $('updateBtn').disabled = false; }
+    });
+    $('updClose').addEventListener('click', () => $('updDlg').close());
+  }
+  const applyLang = () => { if (CAN_REMEMBER) loadHandles().then(showRemembered); };
+  return { init, reqTypes, fmtQ, availText, applyLang };
+})();
+
+const actions={editEntity,deleteEntity,editItem,deleteItem};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-action]');
+  if(b && Object.hasOwn(actions,b.dataset.action)) actions[b.dataset.action](b.dataset.value);
+});
+$('chooseBackup').onclick=()=>$('importData').click();
+initPage();
+ready=true;
+document.body.inert=false;
+$('storageState').textContent=desktop ? (session.licensed?'SQLite':'SQLite · Test') : 'Browser';
+$('desktopActions').hidden=!managed;
+$('checkRelease').hidden=!session.updates;
+$('theme').onclick=()=>{
+  document.body.classList.toggle('night');
+  window.localStorage.setItem('jardTheme',document.body.classList.contains('night')?'night':'day');
+};
+document.body.classList.toggle('night',window.localStorage.getItem('jardTheme')==='night');
+$('exportData').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([snapshot()],{type:'application/json'}));
+  link.download='Stock-Keeper-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+async function restore(raw){
+  if (!raw) throw Error(T('No saved copy','لا توجد نسخة سابقة'));
+  const d=decode(raw);
+  if(!confirm(T('Replace current inventory? Items: ','استبدال المخزون الحالي؟ عدد الأصناف ')+d.items.length))return;
+  document.body.inert=true;
+  try {
+    await pending;
+    if(failed)throw Error('Save failed');
+    await invoke('persist',{data:JSON.stringify(d),restore:true});
+    location.reload();
+  }catch(e){document.body.inert=false;throw e}
+}
+$('importData').onchange=async e=>{
+  try{await restore(await e.target.files[0].text())}catch(err){alert(String(err))}
+  e.target.value='';
+};
+$('previous').onclick=()=>invoke('previous').then(restore).catch(e=>alert(String(e)));
+async function checkRelease(manual){
+  $('checkRelease').disabled=true;
+  try{
+    const version=await invoke('release');
+    if(!version){
+      if(manual)alert(T('Up to date','لديك أحدث إصدار'));
+      return;
+    }
+    if(!confirm(T('Install update ','تثبيت التحديث ')+version+'?')) return;
+    document.body.inert=true;
+    await pending;
+    if(failed)throw Error('Save failed');
+    await invoke('release',{version});
+  }catch(e){
+    if(manual || document.body.inert)alert(String(e));
+  }finally{
+    document.body.inert=false;
+    $('checkRelease').disabled=false;
+  }
+}
+$('checkRelease').onclick=()=>checkRelease(true);
+if(session.updates)checkRelease(false);
+if(mobile) mobile.mount({setLang, T, canUpdate:async()=>{
+  await pending;
+  return !failed && !queued && !document.querySelector('dialog[open]');
+}});
+})().catch(e=>{
+  document.body.inert=true;
+  alert('Startup failed / تعذر التشغيل\n'+String(e));
+});
+</script></body></html>
