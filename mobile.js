@@ -58,7 +58,7 @@ window.jardMobile=(()=>{
       $('upgrade').textContent=T('Update app','تحديث التطبيق');
       $('scan').textContent=$('scanCode').textContent=T('Scan barcode','مسح الباركود');
       $('closeCamera').textContent=T('Close','إغلاق');
-      $('updateBtn').textContent=T('Update stock','تحديث المخزون');
+      $('updateBtn').textContent=T('Printing usage','استهلاك الطباعة');
       for(const [n,th] of [...document.querySelectorAll('#invTable th')].entries()){
         $('invTable').style.setProperty('--col'+(n+1),JSON.stringify(th.textContent));
       }
@@ -104,6 +104,7 @@ window.jardMobile=(()=>{
       }
     }
     $('scan').onclick=()=>scan('search');
+    $('mvScan').onclick=()=>scan('mvQuery');
     $('scanCode').onclick=()=>scan('code');
     if(!document.querySelector('link[rel=manifest]')){offlineReady=true;labels();$('install').hidden=true;return;}
     if(!('serviceWorker' in navigator))return;

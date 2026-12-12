@@ -1,4 +1,4 @@
-const VERSION='77c256e3cdb5d843', FILES=["icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest","mobile.css","mobile.js","scanner.js","ZXing-LICENSE.txt","index.html"];
+const VERSION='c0e1dc4df3e97bd5', FILES=["icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest","mobile.css","mobile.js","movements.xlsx","scanner.js","ZXing-LICENSE.txt","index.html"];
 const prefix='jard:'+self.registration.scope+':';
 const cacheName=prefix+VERSION;
 const urls=FILES.map(name=>new URL(name,self.registration.scope).href);
