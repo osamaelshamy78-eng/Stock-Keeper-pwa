@@ -35,7 +35,7 @@ body.night img,body.night dialog{filter:invert(.9) hue-rotate(180deg)}
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="stylesheet" href="./mobile.css">
 <script src="./scanner.js"></script>
-<script src="./mobile.js"></script></head><body inert>
+<script src="./mobile.js"></script><link rel="stylesheet" href="./import.css"><script src="./tesseract.min.js"></script><script src="./recognize.js"></script><script src="./import.js"></script></head><body inert>
 <dialog id="activation"><form method="dialog"><h2>Stock Keeper · تفعيل البرنامج</h2>
 <label>Installation ID · رمز التثبيت<input readonly id="installId"></label>
 <label>License · مفتاح التفعيل<input required id="licenseKey"></label>
@@ -1973,7 +1973,7 @@ const ledger = (() => {
     $('mvFile').onchange=e=>{const file=e.target.files[0];e.target.value='';importExcel(file)};
     $('mvImport').onclick=()=>$('mvFile').click();
   }
-  return {init,edit,labels,show};
+  return {init,edit,labels,show,apply};
 })();
 
 const actions={historyItem:id=>ledger.show('',id),editEntity,deleteEntity,editItem,deleteItem};
@@ -2044,6 +2044,17 @@ if(mobile) mobile.mount({setLang, T, canUpdate:async()=>{
   await pending;
   return !failed && !queued && !document.querySelector('dialog[open]');
 }});
+
+if(managed && window.setupSmartImport) window.setupSmartImport({
+  T, esc, AUTO, ledger, normItem, snapshot,
+  async persist(original,data){
+    await pending;
+    if(failed||queued||original!==snapshot())throw Error(T('Reload before importing','أعد تحميل التطبيق قبل الاستيراد'));
+    decode(data);
+    await invoke('persist',{data,restore:true});
+    location.reload();
+  }
+});
 })().catch(e=>{
   document.body.inert=true;
   alert('Startup failed / تعذر التشغيل\n'+String(e));

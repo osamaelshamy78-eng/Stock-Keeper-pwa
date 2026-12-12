@@ -1,4 +1,4 @@
-const VERSION='c0e1dc4df3e97bd5', FILES=["icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest","mobile.css","mobile.js","movements.xlsx","scanner.js","ZXing-LICENSE.txt","index.html"];
+const VERSION='5e71212571262e8c', FILES=["icon-180.png","icon-192.png","icon-512.png","manifest.webmanifest","mobile.css","mobile.js","movements.xlsx","scanner.js","ZXing-LICENSE.txt","tesseract.min.js","tesseract.min.js.LICENSE.txt","worker.min.js","worker.min.js.LICENSE.txt","ocr-core.js","OCR-LICENSE.txt","eng.traineddata.gz","ara.traineddata.gz","import.js","import.css","recognize.js","index.html"];
 const prefix='jard:'+self.registration.scope+':';
 const cacheName=prefix+VERSION;
 const urls=FILES.map(name=>new URL(name,self.registration.scope).href);
